@@ -1,2 +1,3 @@
-# Android-liquid-glass-launcher
-Liquid glass launcher snd control panel
+# Liquid OS — Android Liquid Glass Launcher & Control Center
+
+Work in progress. See `docs/` once populated.
