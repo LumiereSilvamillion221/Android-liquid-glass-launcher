@@ -1,0 +1,47 @@
+12-10 09:50:58.115  1911  1937 I ActivityManager: Force stopping com.liquidos.launcher appid=10116 user=-1: installPackageLI
+12-10 09:50:58.115  1911  1937 I ActivityManager: Killing 3176:com.liquidos.launcher/u0a116 (adj 0): stop com.liquidos.launcher
+12-10 09:50:58.120  1911  1937 W ActivityManager: Scheduling restart of crashed service com.liquidos.launcher/.notifications.LiquidNotificationService in 1000ms
+12-10 09:50:58.121  1911  1937 W ActivityTaskManager: Force removing ActivityRecord{c9f309a u0 com.liquidos.launcher/.LauncherActivity t6 f}: app died, no saved state
+12-10 09:50:58.130  1911  1954 I PackageManager: Update package com.liquidos.launcher code path from /data/app/com.liquidos.launcher-vbX0roFhU5-iQjxiDGTBKQ== to /data/app/com.liquidos.launcher-zT0UkZ2KXAxOfB7oG2GO7g==; Retain data and using new
+12-10 09:50:58.130  1911  1954 I PackageManager: Update package com.liquidos.launcher resource path from /data/app/com.liquidos.launcher-vbX0roFhU5-iQjxiDGTBKQ== to /data/app/com.liquidos.launcher-zT0UkZ2KXAxOfB7oG2GO7g==; Retain data and using new
+12-10 09:50:58.138  1911  2728 D NotificationListeners: Removing active service ComponentInfo{com.liquidos.launcher/com.liquidos.launcher.notifications.LiquidNotificationService}
+12-10 09:50:58.139  1911  1911 V NotificationListeners: 0 notification listener connection lost: ComponentInfo{com.liquidos.launcher/com.liquidos.launcher.notifications.LiquidNotificationService}
+12-10 09:50:58.150  1911  1954 I PackageManager: Un-granting permission android.permission.WRITE_SETTINGS from package com.liquidos.launcher (protectionLevel=1218 flags=0x20483e44)
+12-10 09:50:58.162  1911  1937 I ActivityManager:   Force stopping service ServiceRecord{5bd6ce8 u0 com.liquidos.launcher/.notifications.LiquidNotificationService}
+12-10 09:50:58.162  1911  1911 W NotificationListeners: 0 notification listener binding died: ComponentInfo{com.liquidos.launcher/com.liquidos.launcher.notifications.LiquidNotificationService}
+12-10 09:50:58.164  1911  1911 V NotificationListeners: onNullBinding() called with: name = [ComponentInfo{com.liquidos.launcher/com.liquidos.launcher.notifications.LiquidNotificationService}]
+12-10 09:50:58.168  1911  1954 I PackageManager.DexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/com.liquidos.launcher-zT0UkZ2KXAxOfB7oG2GO7g==/base.apk pkg=com.liquidos.launcher isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/com.liquidos.launcher-zT0UkZ2KXAxOfB7oG2GO7g==/oat classLoaderContext=PCL[]
+12-10 09:50:58.168  1771  1771 V installd: DexInv: --- BEGIN '/data/app/com.liquidos.launcher-zT0UkZ2KXAxOfB7oG2GO7g==/base.apk' ---
+12-10 09:50:58.177  4275  4275 I dex2oat : /apex/com.android.runtime/bin/dex2oat --input-vdex-fd=-1 --output-vdex-fd=10 --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/com.liquidos.launcher-zT0UkZ2KXAxOfB7oG2GO7g== --class-loader-context=PCL[] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+12-10 09:50:58.457  1771  1771 V installd: DexInv: --- END '/data/app/com.liquidos.launcher-zT0UkZ2KXAxOfB7oG2GO7g==/base.apk' (success) ---
+12-10 09:50:58.468  1911  1954 I ActivityManager: Force stopping com.liquidos.launcher appid=10116 user=0: pkg removed
+12-10 09:50:58.481  1911  1937 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.liquidos.launcher flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-10 09:50:58.481  1911  1937 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.liquidos.launcher flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-10 09:50:58.489  1911  1911 V NotificationListeners: enabling notification listener for 0: ComponentInfo{com.liquidos.launcher/com.liquidos.launcher.notifications.LiquidNotificationService}
+12-10 09:50:58.489  1911  1911 V NotificationListeners: binding: Intent { act=android.service.notification.NotificationListenerService cmp=com.liquidos.launcher/.notifications.LiquidNotificationService (has extras) }
+12-10 09:50:58.524  1911  1937 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.liquidos.launcher flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
+12-10 09:50:58.524  1911  1937 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.liquidos.launcher flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-10 09:50:58.524  1911  1937 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.liquidos.launcher flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-10 09:50:58.524  1911  1938 I ActivityManager: Start proc 4282:com.liquidos.launcher/u0a116 for service {com.liquidos.launcher/com.liquidos.launcher.notifications.LiquidNotificationService}
+12-10 09:50:58.539  1911  1937 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.liquidos.launcher flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-10 09:50:58.563  4279  4279 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-10 09:50:58.570  4279  4279 I AndroidRuntime: Using default boot image
+12-10 09:50:58.570  4279  4279 I AndroidRuntime: Leaving lock profiling enabled
+12-10 09:50:58.574  1911  1911 V NotificationListeners: enabling notification listener for 0: ComponentInfo{com.liquidos.launcher/com.liquidos.launcher.notifications.LiquidNotificationService}
+12-10 09:50:58.574  1911  1911 V NotificationListeners: Not registering ComponentInfo{com.liquidos.launcher/com.liquidos.launcher.notifications.LiquidNotificationService} is already bound
+12-10 09:50:58.590  1911  1911 V NotificationListeners: 0 notification listener service connected: ComponentInfo{com.liquidos.launcher/com.liquidos.launcher.notifications.LiquidNotificationService}
+12-10 09:50:58.650  4279  4279 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-10 09:50:58.659  1911  1929 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.liquidos.launcher/.LauncherActivity (has extras)} from uid 0
+12-10 09:50:58.665  4279  4279 D AndroidRuntime: Shutting down VM
+12-10 09:50:59.678  1911  1936 I ActivityTaskManager: Displayed com.liquidos.launcher/.LauncherActivity: +1s9ms
+12-10 09:51:08.173  1911  1911 V NotificationListeners: Not registering ComponentInfo{com.liquidos.launcher/com.liquidos.launcher.notifications.LiquidNotificationService} is already bound
+12-10 09:51:12.324  4334  4334 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-10 09:51:12.331  4334  4334 I AndroidRuntime: Using default boot image
+12-10 09:51:12.331  4334  4334 I AndroidRuntime: Leaving lock profiling enabled
+12-10 09:51:12.367  4334  4334 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-10 09:51:13.132  4334  4334 D AndroidRuntime: Shutting down VM
+12-10 09:51:20.593  4355  4355 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-10 09:51:20.595  4355  4355 I AndroidRuntime: Using default boot image
+12-10 09:51:20.595  4355  4355 I AndroidRuntime: Leaving lock profiling enabled
+12-10 09:51:20.632  4355  4355 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-10 09:51:20.636  4355  4355 D AndroidRuntime: Shutting down VM
