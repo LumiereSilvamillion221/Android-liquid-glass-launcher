@@ -17,20 +17,27 @@ Daemon will be stopped at the end of the build
 > Task :app:processDebugManifest FROM-CACHE
 > Task :app:processDebugManifestForPackage FROM-CACHE
 > Task :app:processDebugResources FROM-CACHE
+> Task :app:compileDebugKotlin FROM-CACHE
 > Task :app:javaPreCompileDebug FROM-CACHE
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
 > Task :app:mergeDebugShaders
 > Task :app:compileDebugShaders NO-SOURCE
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :app:mergeDebugAssets
 > Task :app:compressDebugAssets FROM-CACHE
 > Task :app:desugarDebugFileDependencies FROM-CACHE
+> Task :app:dexBuilderDebug FROM-CACHE
+> Task :app:mergeDebugGlobalSynthetics FROM-CACHE
+> Task :app:processDebugJavaRes
 > Task :app:mergeDebugStartupProfile
 > Task :app:mergeDebugJniLibFolders
 > Task :app:checkDebugDuplicateClasses
 > Task :app:mergeDebugNativeLibs NO-SOURCE
 > Task :app:mergeExtDexDebug FROM-CACHE
 > Task :app:mergeLibDexDebug FROM-CACHE
+> Task :app:mergeProjectDexDebug FROM-CACHE
 > Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:mergeDebugJavaResource
 > Task :app:validateSigningDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
@@ -55,82 +62,40 @@ Daemon will be stopped at the end of the build
 > Task :app:processReleaseManifest FROM-CACHE
 > Task :app:processReleaseManifestForPackage FROM-CACHE
 > Task :app:processReleaseResources FROM-CACHE
+> Task :app:compileReleaseKotlin FROM-CACHE
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
 > Task :app:javaPreCompileRelease FROM-CACHE
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
 > Task :app:mergeReleaseArtProfile
 > Task :app:extractProguardFiles
+> Task :app:expandReleaseArtProfileWildcards FROM-CACHE
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:processReleaseJavaRes
 > Task :app:mergeReleaseStartupProfile
 > Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
 > Task :app:mergeReleaseAssets
 > Task :app:compressReleaseAssets FROM-CACHE
+> Task :app:mergeReleaseJavaResource
 > Task :app:extractReleaseVersionControlInfo
+> Task :app:minifyReleaseWithR8 FROM-CACHE
+> Task :app:compileReleaseArtProfile FROM-CACHE
 > Task :app:processApplicationManifestReleaseForBundle
 > Task :app:bundleReleaseResources FROM-CACHE
+> Task :app:shrinkReleaseRes FROM-CACHE
+> Task :app:optimizeReleaseResources FROM-CACHE
 > Task :app:collectReleaseDependencies
 > Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
-
-> Task :app:compileDebugKotlin
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/LauncherActivity.kt:29:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/controlcenter/ControlCenterActivity.kt:16:50 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/controlcenter/ControlCenterActivity.kt:16:65 'fun getRealMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/controlcenter/ControlCenterActivity.kt:29:62 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/controlcenter/ControlCenterActivity.kt:33:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/controlcenter/ControlCenterOverlay.kt:41:9 'fun startActivityAndCollapse(p0: Intent!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:38:22 'static field SYSTEM_UI_FLAG_LAYOUT_STABLE: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:38:59 'static field SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:38:100 'static field SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:39:49 'static field SYSTEM_UI_FLAG_LIGHT_STATUS_BAR: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:39:89 'static field SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:40:26 'var systemUiVisibility: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/Util.kt:11:79 'field scaledDensity: Float' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/system/Sys.kt:34:70 'static fun getDefaultAdapter(): BluetoothAdapter!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/system/Sys.kt:38:100 'fun enable(): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/system/Sys.kt:38:116 'fun disable(): Boolean' is deprecated. Deprecated in Java.
-
-> Task :app:compileReleaseKotlin
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/LauncherActivity.kt:29:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/controlcenter/ControlCenterActivity.kt:16:50 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/controlcenter/ControlCenterActivity.kt:16:65 'fun getRealMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/controlcenter/ControlCenterActivity.kt:29:62 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/controlcenter/ControlCenterActivity.kt:33:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/controlcenter/ControlCenterOverlay.kt:41:9 'fun startActivityAndCollapse(p0: Intent!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:38:22 'static field SYSTEM_UI_FLAG_LAYOUT_STABLE: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:38:59 'static field SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:38:100 'static field SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:39:49 'static field SYSTEM_UI_FLAG_LIGHT_STATUS_BAR: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:39:89 'static field SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:40:26 'var systemUiVisibility: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/Util.kt:11:79 'field scaledDensity: Float' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/system/Sys.kt:34:70 'static fun getDefaultAdapter(): BluetoothAdapter!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/system/Sys.kt:38:100 'fun enable(): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/system/Sys.kt:38:116 'fun disable(): Boolean' is deprecated. Deprecated in Java.
-
-> Task :app:compileDebugJavaWithJavac NO-SOURCE
-> Task :app:dexBuilderDebug
-> Task :app:mergeDebugGlobalSynthetics FROM-CACHE
-> Task :app:processDebugJavaRes
-> Task :app:compileReleaseJavaWithJavac NO-SOURCE
-> Task :app:expandReleaseArtProfileWildcards
-> Task :app:mergeReleaseGeneratedProguardFiles
-> Task :app:processReleaseJavaRes
-> Task :app:mergeReleaseJavaResource
-> Task :app:mergeDebugJavaResource
-> Task :app:mergeProjectDexDebug
-> Task :app:packageDebug
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-> Task :app:minifyReleaseWithR8
-> Task :app:compileReleaseArtProfile
-> Task :app:shrinkReleaseRes
-> Task :app:optimizeReleaseResources FROM-CACHE
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796894350596.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796894910443.json
 
-BUILD SUCCESSFUL in 54s
-76 actionable tasks: 46 executed, 30 from cache
+BUILD SUCCESSFUL in 14s
+76 actionable tasks: 38 executed, 38 from cache
