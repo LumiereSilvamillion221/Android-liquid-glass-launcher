@@ -1,0 +1,1 @@
+    mResumedActivity: ActivityRecord{cb3b5ff u0 android/com.android.internal.app.ResolverActivity t21}
