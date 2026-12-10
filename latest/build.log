@@ -91,8 +91,6 @@ w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-l
 w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/system/Sys.kt:38:100 'fun enable(): Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/system/Sys.kt:38:116 'fun disable(): Boolean' is deprecated. Deprecated in Java.
 
-> Task :app:compileDebugJavaWithJavac NO-SOURCE
-
 > Task :app:compileReleaseKotlin
 w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/LauncherActivity.kt:29:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
 w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/controlcenter/ControlCenterActivity.kt:16:50 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
@@ -111,6 +109,7 @@ w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-l
 w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/system/Sys.kt:38:100 'fun enable(): Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/system/Sys.kt:38:116 'fun disable(): Boolean' is deprecated. Deprecated in Java.
 
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
 > Task :app:dexBuilderDebug
 > Task :app:mergeDebugGlobalSynthetics FROM-CACHE
 > Task :app:processDebugJavaRes
@@ -118,8 +117,8 @@ w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-l
 > Task :app:expandReleaseArtProfileWildcards
 > Task :app:mergeReleaseGeneratedProguardFiles
 > Task :app:processReleaseJavaRes
-> Task :app:mergeDebugJavaResource
 > Task :app:mergeReleaseJavaResource
+> Task :app:mergeDebugJavaResource
 > Task :app:mergeProjectDexDebug
 > Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect
@@ -131,7 +130,7 @@ w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-l
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796876170002.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796894350596.json
 
-BUILD SUCCESSFUL in 41s
+BUILD SUCCESSFUL in 54s
 76 actionable tasks: 46 executed, 30 from cache
