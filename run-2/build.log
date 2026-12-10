@@ -1,0 +1,137 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.7/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:checkDebugAarMetadata
+> Task :app:generateDebugResValues FROM-CACHE
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources FROM-CACHE
+> Task :app:mergeDebugResources FROM-CACHE
+> Task :app:packageDebugResources FROM-CACHE
+> Task :app:parseDebugLocalResources FROM-CACHE
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug FROM-CACHE
+> Task :app:processDebugMainManifest FROM-CACHE
+> Task :app:processDebugManifest FROM-CACHE
+> Task :app:processDebugManifestForPackage FROM-CACHE
+> Task :app:processDebugResources FROM-CACHE
+> Task :app:javaPreCompileDebug FROM-CACHE
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets FROM-CACHE
+> Task :app:desugarDebugFileDependencies FROM-CACHE
+> Task :app:mergeDebugStartupProfile
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeExtDexDebug FROM-CACHE
+> Task :app:mergeLibDexDebug FROM-CACHE
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:mergeReleaseNativeLibs NO-SOURCE
+> Task :app:stripReleaseDebugSymbols NO-SOURCE
+> Task :app:extractReleaseNativeSymbolTables NO-SOURCE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:buildKotlinToolingMetadata
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:checkReleaseAarMetadata
+> Task :app:generateReleaseResValues FROM-CACHE
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources FROM-CACHE
+> Task :app:mergeReleaseResources FROM-CACHE
+> Task :app:packageReleaseResources FROM-CACHE
+> Task :app:parseReleaseLocalResources FROM-CACHE
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease FROM-CACHE
+> Task :app:processReleaseMainManifest FROM-CACHE
+> Task :app:processReleaseManifest FROM-CACHE
+> Task :app:processReleaseManifestForPackage FROM-CACHE
+> Task :app:processReleaseResources FROM-CACHE
+> Task :app:javaPreCompileRelease FROM-CACHE
+> Task :app:mergeReleaseArtProfile
+> Task :app:extractProguardFiles
+> Task :app:mergeReleaseStartupProfile
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets FROM-CACHE
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processApplicationManifestReleaseForBundle
+> Task :app:bundleReleaseResources FROM-CACHE
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/LauncherActivity.kt:29:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/controlcenter/ControlCenterActivity.kt:16:50 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/controlcenter/ControlCenterActivity.kt:16:65 'fun getRealMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/controlcenter/ControlCenterActivity.kt:29:62 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/controlcenter/ControlCenterActivity.kt:33:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/controlcenter/ControlCenterOverlay.kt:41:9 'fun startActivityAndCollapse(p0: Intent!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:38:22 'static field SYSTEM_UI_FLAG_LAYOUT_STABLE: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:38:59 'static field SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:38:100 'static field SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:39:49 'static field SYSTEM_UI_FLAG_LIGHT_STATUS_BAR: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:39:89 'static field SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:40:26 'var systemUiVisibility: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/Util.kt:11:79 'field scaledDensity: Float' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/system/Sys.kt:34:70 'static fun getDefaultAdapter(): BluetoothAdapter!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/system/Sys.kt:38:100 'fun enable(): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/system/Sys.kt:38:116 'fun disable(): Boolean' is deprecated. Deprecated in Java.
+
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+
+> Task :app:compileReleaseKotlin
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/LauncherActivity.kt:29:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/controlcenter/ControlCenterActivity.kt:16:50 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/controlcenter/ControlCenterActivity.kt:16:65 'fun getRealMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/controlcenter/ControlCenterActivity.kt:29:62 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/controlcenter/ControlCenterActivity.kt:33:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/controlcenter/ControlCenterOverlay.kt:41:9 'fun startActivityAndCollapse(p0: Intent!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:38:22 'static field SYSTEM_UI_FLAG_LAYOUT_STABLE: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:38:59 'static field SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:38:100 'static field SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:39:49 'static field SYSTEM_UI_FLAG_LIGHT_STATUS_BAR: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:39:89 'static field SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/GlassActivity.kt:40:26 'var systemUiVisibility: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/core/Util.kt:11:79 'field scaledDensity: Float' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/system/Sys.kt:34:70 'static fun getDefaultAdapter(): BluetoothAdapter!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/system/Sys.kt:38:100 'fun enable(): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/system/Sys.kt:38:116 'fun disable(): Boolean' is deprecated. Deprecated in Java.
+
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:processDebugJavaRes
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:expandReleaseArtProfileWildcards
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:processReleaseJavaRes
+> Task :app:mergeDebugJavaResource
+> Task :app:mergeReleaseJavaResource
+> Task :app:mergeProjectDexDebug
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:minifyReleaseWithR8
+> Task :app:compileReleaseArtProfile
+> Task :app:shrinkReleaseRes
+> Task :app:optimizeReleaseResources
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796875022972.json
+
+BUILD SUCCESSFUL in 58s
+76 actionable tasks: 48 executed, 28 from cache
