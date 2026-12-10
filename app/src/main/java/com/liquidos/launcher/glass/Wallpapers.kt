@@ -68,12 +68,14 @@ object Wallpapers {
     }
 
     /** Needs READ_EXTERNAL_STORAGE on Android 10; returns null if the system refuses. */
-    fun fromDevice(ctx: Context, w: Int, h: Int): Bitmap? = try {
-        val d = WallpaperManager.getInstance(ctx).drawable
-        val bmp = Bitmap.createBitmap(d.intrinsicWidth.coerceAtLeast(1), d.intrinsicHeight.coerceAtLeast(1), Bitmap.Config.ARGB_8888)
-        d.setBounds(0, 0, bmp.width, bmp.height); d.draw(Canvas(bmp))
-        centerCrop(bmp, w, h)
-    } catch (_: Throwable) { null }
+    fun fromDevice(ctx: Context, w: Int, h: Int): Bitmap? {
+        return try {
+            val d = WallpaperManager.getInstance(ctx).drawable ?: return null
+            val bmp = Bitmap.createBitmap(d.intrinsicWidth.coerceAtLeast(1), d.intrinsicHeight.coerceAtLeast(1), Bitmap.Config.ARGB_8888)
+            d.setBounds(0, 0, bmp.width, bmp.height); d.draw(Canvas(bmp))
+            centerCrop(bmp, w, h)
+        } catch (_: Throwable) { null }
+    }
 
     /** Copies a user-picked image into app storage, downscaled. */
     fun store(ctx: Context, uri: Uri): Boolean = try {
