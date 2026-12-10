@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Liquid OS</string>
+    <string name="cc_name">Liquid Control Center</string>
+    <string name="settings_name">Liquid Settings</string>
+    <string name="shortcut_cc">Control Center</string>
+    <string name="shortcut_settings">Liquid Settings</string>
+</resources>

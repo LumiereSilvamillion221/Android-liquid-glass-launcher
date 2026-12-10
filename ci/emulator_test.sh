@@ -1,0 +1,55 @@
+#!/bin/bash
+# Runs inside the Android 10 (API 29) emulator. Installs the debug APK, makes Liquid OS the home app,
+# drives the main gestures/screens with `adb input`, and records screenshots + logs for review.
+set +e
+OUT=ci-out; mkdir -p "$OUT"; PKG=com.liquidos.launcher
+APK=$(ls dist/*debug*.apk | head -1)
+echo "API level: $(adb shell getprop ro.build.version.sdk)" | tee "$OUT/summary.txt"
+echo "Device: $(adb shell getprop ro.product.model)" | tee -a "$OUT/summary.txt"
+adb install -r -g "$APK" > "$OUT/install.txt" 2>&1; cat "$OUT/install.txt" | tee -a "$OUT/summary.txt"
+adb shell appops set $PKG WRITE_SETTINGS allow
+adb shell cmd package set-home-activity $PKG/.LauncherActivity > "$OUT/sethome.txt" 2>&1
+adb shell cmd role add-role-holder --user 0 android.app.role.HOME $PKG >> "$OUT/sethome.txt" 2>&1
+adb shell cmd role get-role-holders --user 0 android.app.role.HOME > "$OUT/role.txt" 2>&1
+echo "HOME role holders: $(cat $OUT/role.txt)" | tee -a "$OUT/summary.txt"
+adb logcat -c
+SIZE=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); W=${SIZE%x*}; H=${SIZE#*x}
+echo "Screen: ${W}x${H}" | tee -a "$OUT/summary.txt"
+snap() { sleep "${2:-2}"; adb exec-out screencap -p > "$OUT/$1.png"; }
+x() { echo $(( W * $1 / 100 )); }; y() { echo $(( H * $1 / 100 )); }
+swipe() { adb shell input swipe $(x $1) $(y $2) $(x $3) $(y $4) ${5:-350}; }
+focus() { adb shell dumpsys window | grep -E "mCurrentFocus" | head -1; }
+
+adb shell input keyevent KEYCODE_HOME; sleep 6
+echo "focus after HOME: $(focus)" | tee -a "$OUT/summary.txt"
+snap 01_home 3
+swipe 50 85 50 30 300; snap 02_drawer_open 3                      # swipe up: app drawer
+adb shell input keyevent KEYCODE_BACK; sleep 1
+swipe 85 8 85 60 350;  snap 03_control_center 3                   # swipe down, top-right: Control Center
+adb shell input keyevent KEYCODE_BACK; sleep 1
+swipe 15 8 15 60 350;  snap 04_notifications 3                    # swipe down, top-left: notifications
+adb shell input keyevent KEYCODE_BACK; sleep 1
+swipe 20 50 85 50 250; snap 05_today_page 3                       # swipe right: Today page
+swipe 85 50 20 50 250; sleep 1
+adb shell input swipe $(x 50) $(y 30) $(x 50) $(y 30) 800; snap 06_longpress_empty 2   # long-press empty space: home menu
+adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell am start -n $PKG/.settings.SettingsActivity; snap 07_settings 4
+adb shell input swipe $(x 50) $(y 80) $(x 50) $(y 20) 400; snap 08_settings_scrolled 2
+adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell am start -n $PKG/.controlcenter.ControlCenterActivity; snap 09_cc_standalone 4
+adb shell input tap $(x 50) $(y 92); sleep 1; snap 10_cc_after_tap_outside 1
+# live-setting check: brightness slider (WRITE_SETTINGS granted via appops) - read value before/after dragging the tall slider
+B0=$(adb shell settings get system screen_brightness)
+adb shell input keyevent KEYCODE_HOME; sleep 2; swipe 85 8 85 60 300; sleep 3
+adb shell input swipe $(x 13) $(y 52) $(x 13) $(y 36) 500; sleep 1
+B1=$(adb shell settings get system screen_brightness)
+echo "brightness before=$B0 after-slider-drag=$B1" | tee -a "$OUT/summary.txt"
+snap 11_cc_brightness 1
+adb shell input keyevent KEYCODE_BACK; sleep 1
+adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" | head -2 > "$OUT/resumed.txt"
+adb shell dumpsys meminfo $PKG | grep -E "TOTAL|Java Heap|Native Heap|Graphics" | head -6 > "$OUT/meminfo.txt"
+adb shell dumpsys gfxinfo $PKG | grep -E "Total frames|Janky|50th|90th|95th|99th" > "$OUT/gfxinfo.txt"
+adb logcat -d -b crash > "$OUT/crash.txt" 2>&1
+adb logcat -d | grep -E "AndroidRuntime|FATAL EXCEPTION|ANR in|liquidos" | tail -150 > "$OUT/log.txt"
+{ echo "--- crash buffer lines: $(wc -l < $OUT/crash.txt)"; echo "--- resumed:"; cat "$OUT/resumed.txt"; echo "--- meminfo:"; cat "$OUT/meminfo.txt"; echo "--- gfxinfo:"; cat "$OUT/gfxinfo.txt"; } | tee -a "$OUT/summary.txt"
+exit 0

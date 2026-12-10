@@ -1,5 +1,7 @@
 name: build
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,7 +22,52 @@ jobs:
           set -o pipefail
           chmod +x gradlew
           ./gradlew --no-daemon --console=plain assembleDebug assembleRelease 2>&1 | tee build.log
+      - name: Collect APKs
+        if: success()
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/LiquidOS-debug.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/LiquidOS-release.apk
+          ls -la dist
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with: { name: apks, path: dist/*.apk }
+      - name: Publish release (latest-build)
+        if: success()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release delete latest-build --yes --cleanup-tag || true
+          gh release create latest-build dist/*.apk --target "$GITHUB_SHA" --prerelease \
+            --title "Latest build" --notes "Automated build of ${GITHUB_SHA::7}. Debug APK is installable immediately; the release APK is signed with the debug key unless a keystore secret is configured."
       - name: Publish log to ci-logs branch
         if: always()
         env: { GH_TOKEN: "${{ github.token }}" }
         run: bash ci/publish_logs.sh build.log
+
+  emulator-test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apks, path: dist }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Android 10 (API 29) emulator test
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 29
+          target: default
+          arch: x86_64
+          profile: pixel_4
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: bash ci/emulator_test.sh
+      - name: Publish emulator results
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: bash ci/publish_logs.sh ci-out

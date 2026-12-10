@@ -1,0 +1,23 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="control_center"
+        android:enabled="true"
+        android:icon="@drawable/ic_tile"
+        android:shortcutShortLabel="@string/shortcut_cc"
+        android:shortcutLongLabel="@string/cc_name">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.liquidos.launcher"
+            android:targetClass="com.liquidos.launcher.controlcenter.ControlCenterActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="liquid_settings"
+        android:enabled="true"
+        android:icon="@drawable/ic_tile"
+        android:shortcutShortLabel="@string/shortcut_settings">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.liquidos.launcher"
+            android:targetClass="com.liquidos.launcher.settings.SettingsActivity" />
+    </shortcut>
+</shortcuts>
