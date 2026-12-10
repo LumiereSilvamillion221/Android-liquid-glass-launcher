@@ -1,0 +1,25 @@
+API level: 29
+Device: Android SDK built for x86_64
+Performing Streamed Install
+Success
+HOME resolves to: com.liquidos.launcher/.LauncherActivity
+Screen: 1080x2280
+focus after HOME:   mCurrentFocus=Window{ff62194 u0 com.liquidos.launcher/com.liquidos.launcher.LauncherActivity}
+brightness before=102 after-slider-drag=233
+--- crash buffer lines: 0
+--- resumed:
+    mResumedActivity: ActivityRecord{6e855f0 u0 com.liquidos.launcher/.LauncherActivity t6}
+--- meminfo:
+  Native Heap    56462    56368        0        0    59668    57043     2624
+        TOTAL    78793    68428     3328       52    64304    59377     4926
+           Java Heap:     9588
+         Native Heap:    56368
+            Graphics:        0
+               TOTAL:    78793      TOTAL SWAP (KB):       52
+--- gfxinfo:
+Total frames rendered: 382
+Janky frames: 358 (93.72%)
+50th percentile: 150ms
+90th percentile: 350ms
+95th percentile: 350ms
+99th percentile: 500ms
