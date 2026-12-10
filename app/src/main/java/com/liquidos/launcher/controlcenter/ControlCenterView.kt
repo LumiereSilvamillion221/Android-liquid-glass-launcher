@@ -37,6 +37,7 @@ class ControlCenterView(private val act: GlassActivity, private val host: Host) 
     private var builtVersion = -1
     private var lastBrightWrite = 0L
     private var battery: BatteryCard? = null
+    private val timeouts = intArrayOf(15000, 30000, 60000, 120000, 300000, 600000)   // must stay above init{} (build() runs there)
 
     init {
         sv.isVerticalScrollBarEnabled = false; sv.overScrollMode = OVER_SCROLL_NEVER; sv.clipChildren = false; sv.clipToPadding = false
@@ -85,7 +86,6 @@ class ControlCenterView(private val act: GlassActivity, private val host: Host) 
     }
 
     private fun fmtTimeout(ms: Int) = when { ms < 60000 -> "${ms / 1000}s"; ms % 60000 == 0 -> "${ms / 60000} min"; else -> "${ms / 1000}s" }
-    private val timeouts = intArrayOf(15000, 30000, 60000, 120000, 300000, 600000)
 
     // ---------------------------------------------------------------- build
     private fun build() {

@@ -10,8 +10,8 @@ adb install -r -g "$APK" > "$OUT/install.txt" 2>&1; cat "$OUT/install.txt" | tee
 adb shell appops set $PKG WRITE_SETTINGS allow
 adb shell cmd package set-home-activity $PKG/.LauncherActivity > "$OUT/sethome.txt" 2>&1
 adb shell cmd role add-role-holder --user 0 android.app.role.HOME $PKG >> "$OUT/sethome.txt" 2>&1
-adb shell cmd role get-role-holders --user 0 android.app.role.HOME > "$OUT/role.txt" 2>&1
-echo "HOME role holders: $(cat $OUT/role.txt)" | tee -a "$OUT/summary.txt"
+adb shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME > "$OUT/role.txt" 2>&1
+echo "HOME resolves to: $(tail -1 $OUT/role.txt)" | tee -a "$OUT/summary.txt"
 adb logcat -c
 SIZE=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1); W=${SIZE%x*}; H=${SIZE#*x}
 echo "Screen: ${W}x${H}" | tee -a "$OUT/summary.txt"
