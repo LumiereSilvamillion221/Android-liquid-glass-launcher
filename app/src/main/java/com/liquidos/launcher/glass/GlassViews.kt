@@ -39,17 +39,16 @@ class GlassPainter(private val v: View) {
     private val loc = IntArray(2)
     private val rect = RectF()
     private var shadowBmp: Bitmap? = null
-    private var shadowSig = ""
-    private var gradSig = ""
+    private var shadowW = -1; private var shadowH = -1; private var shadowVer = -1; private var shadowR = -1f
+    private var gradW = -1; private var gradH = -1; private var gradVer = -1; private var gradR = -1f
     private var w = 0
     private var h = 0
 
-    fun sizeChanged(nw: Int, nh: Int) { w = nw; h = nh; shadowSig = ""; gradSig = "" }
+    fun sizeChanged(nw: Int, nh: Int) { w = nw; h = nh }
 
     private fun rebuildGradients(t: GlassTheme) {
-        val sig = "$w,$h,${Themes.version},$radius"
-        if (sig == gradSig) return
-        gradSig = sig
+        if (w == gradW && h == gradH && Themes.version == gradVer && radius == gradR) return
+        gradW = w; gradH = h; gradVer = Themes.version; gradR = radius
         val sh = t.sheenAlpha
         sheen.shader = LinearGradient(0f, 0f, 0f, h * 0.62f,
             intArrayOf(Color.WHITE.withAlpha(sh), Color.WHITE.withAlpha(sh * 0.22f), Color.TRANSPARENT), floatArrayOf(0f, 0.45f, 1f), Shader.TileMode.CLAMP)
@@ -61,9 +60,8 @@ class GlassPainter(private val v: View) {
     }
 
     private fun buildShadow(t: GlassTheme) {
-        val sig = "$w,$h,$radius,${Themes.version}"
-        if (sig == shadowSig) return
-        shadowSig = sig
+        if (w == shadowW && h == shadowH && Themes.version == shadowVer && radius == shadowR) return
+        shadowW = w; shadowH = h; shadowVer = Themes.version; shadowR = radius
         val pad = 16.dp
         val bw = (w + 2 * pad).toInt(); val bh = (h + 2 * pad).toInt()
         if (w <= 0 || h <= 0 || bw * bh > 2_500_000) { shadowBmp = null; return }
@@ -104,6 +102,13 @@ class GlassPainter(private val v: View) {
             c.drawRoundRect(rect, radius, radius, base)
         }
 
+        if (refraction && bl != null && Backdrop.viewW > 0) {
+            m2.set(m); m2.postScale(1.16f, 1.16f, w / 2f, h / 2f)
+            bandShader!!.setLocalMatrix(m2)
+            band.shader = bandShader; band.alpha = 255
+            val bw = band.strokeWidth / 2f + 0.6f.dp
+            c.drawRoundRect(bw, bw, w - bw, h - bw, (radius - bw).coerceAtLeast(1f), (radius - bw).coerceAtLeast(1f), band)
+        }
         val ta = t.tintAlpha(if (transparencyOverride >= 0) transparencyOverride else t.transparency)
         tint.color = t.tintColor.withAlpha(ta)
         c.drawRoundRect(rect, radius, radius, tint)
@@ -111,13 +116,6 @@ class GlassPainter(private val v: View) {
 
         c.drawRoundRect(rect, radius, radius, sheen)
 
-        if (refraction && bl != null && Backdrop.viewW > 0) {
-            m2.set(m); m2.postScale(1.12f, 1.12f, w / 2f, h / 2f)
-            bandShader!!.setLocalMatrix(m2)
-            band.shader = bandShader; band.alpha = 150
-            val bw = band.strokeWidth / 2f + 0.6f.dp
-            c.drawRoundRect(bw, bw, w - bw, h - bw, (radius - bw).coerceAtLeast(1f), (radius - bw).coerceAtLeast(1f), band)
-        }
         val r2 = rim.strokeWidth / 2f
         c.drawRoundRect(r2, r2, w - r2, h - r2, radius - r2, radius - r2, rim)
     }

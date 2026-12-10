@@ -27,7 +27,7 @@ class PanelCard(ctx: Context, glyph: Glyph, title: String, private val summary: 
         header.addView(GlyphView(ctx, glyph, 24f, t.text), LayoutParams(24.dpi, 24.dpi).apply { rightMargin = 14.dpi })
         val tt = TextView(ctx); tt.text = title; tt.setTextColor(t.text); tt.textSize = 17f; tt.typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
         header.addView(tt, LayoutParams(0, -2, 1f))
-        sum.setTextColor(t.textDim); sum.textSize = 13f; sum.maxLines = 1
+        sum.setTextColor(t.textDim); sum.textSize = 13f; sum.maxLines = 1; sum.maxWidth = 150.dpi; sum.ellipsize = android.text.TextUtils.TruncateAt.END
         header.addView(sum, LayoutParams(-2, -2).apply { rightMargin = 8.dpi })
         chev = GlyphView(ctx, Glyph.CHEVRON, 18f, t.textDim)
         header.addView(chev, LayoutParams(18.dpi, 18.dpi))

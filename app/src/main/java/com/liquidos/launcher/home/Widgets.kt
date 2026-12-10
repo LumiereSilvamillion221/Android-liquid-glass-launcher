@@ -110,12 +110,12 @@ class DeviceWidget(ctx: Context) : GlassFrame(ctx) {
         super.onDraw(c)
         val t = Themes.current
         p.style = Paint.Style.FILL; p.color = if (batt.level <= 15 && !batt.charging) 0xFFFF453A.toInt() else t.text
-        Glyphs.draw(c, Glyph.BATTERY, 44.dp, 40.dp, 38.dp, p, batt.level / 100f)
-        p.color = t.text; p.textSize = 28.sp; p.typeface = Typeface.create("sans-serif-light", Typeface.NORMAL); p.textAlign = Paint.Align.CENTER
-        c.drawText("${batt.level}%", 44.dp, 88.dp, p)
+        Glyphs.draw(c, Glyph.BATTERY, 56.dp, 36.dp, 36.dp, p, batt.level / 100f)
+        p.color = t.text; p.textSize = 24.sp; p.typeface = Typeface.create("sans-serif-light", Typeface.NORMAL); p.textAlign = Paint.Align.CENTER
+        c.drawText("${batt.level}%", 56.dp, 80.dp, p)
         p.textSize = 11.sp; p.color = t.textDim; p.typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
-        c.drawText(batt.status, 44.dp, 105.dp, p); p.textAlign = Paint.Align.LEFT
-        val x = 96.dp; val w = width - x - 22.dp
+        c.drawText(batt.status, 56.dp, 98.dp, p); p.textAlign = Paint.Align.LEFT
+        val x = 116.dp; val w = width - x - 22.dp
         bar(c, "Storage", disk.second - disk.first, disk.second, x, 38.dp, w)
         bar(c, "Memory", ram.second - ram.first, ram.second, x, 82.dp, w)
     }

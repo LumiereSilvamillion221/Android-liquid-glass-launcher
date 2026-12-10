@@ -71,6 +71,7 @@ class HomeView(private val act: LauncherActivity) : FrameLayout(act), AppIconVie
     private val folderPopup = FolderPopup(act, this) { rebuildPages(false) }
     private val dragLayer = FrameLayout(act)
     private var onboarding: View? = null
+    private var initialPageSet = false
 
     private val appsListener: () -> Unit = { reloadModel(); drawer.setApps(Apps.list) }
     private val notifListener: () -> Unit = { updatePill(); refreshBadges(); drawer.refreshBadges() }
@@ -178,6 +179,7 @@ class HomeView(private val act: LauncherActivity) : FrameLayout(act), AppIconVie
         grids.forEachIndexed { i, g -> configure(g, false); g.setEntries(pages[i], animate) }
         configure(dockGrid, true); dockGrid.setEntries(HomeModel.dock, animate)
         dots.count = pager.count; dots.requestLayout()
+        if (!initialPageSet && pager.count > 1) { initialPageSet = true; pager.goTo(1, false) }
         if (pager.pos > pager.count - 1) pager.goTo(pager.count - 1, false) else pager.resync()
         refreshBadges()
     }
@@ -266,8 +268,8 @@ class HomeView(private val act: LauncherActivity) : FrameLayout(act), AppIconVie
         val topZone = gy < ins.top + height * 0.2f
         gmode = when {
             abs(dx) > abs(dy) * 1.15f -> 1
-            dy > 0 -> if (topZone && (!onToday || today.scrollY == 0)) { if (gx > width * 0.5f) 3 else 4 } else if (!onToday) 5 else -1
-            else -> if (gy > height * 0.3f && !onToday) 2 else -1
+            dy > 0 -> if (onToday && today.canScrollVertically(-1)) -1 else if (topZone) { if (gx > width * 0.5f) 3 else 4 } else 5
+            else -> if (onToday && today.canScrollVertically(1)) -1 else if (gy > height * 0.3f) 2 else -1
         }
         if (gmode <= 0) return
         when (gmode) {

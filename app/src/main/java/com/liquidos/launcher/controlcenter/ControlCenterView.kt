@@ -211,7 +211,7 @@ class ControlCenterView(private val act: GlassActivity, private val host: Host) 
     }
 
     private fun devicePanel(): PanelCard {
-        val p = PanelCard(act, Glyph.INFO, "Device") { "${Sys.battery(act).level}% · ${Sys.deviceName()}" }
+        val p = PanelCard(act, Glyph.INFO, "Device") { "${Sys.battery(act).level}% battery" }
         p.addInfo("Battery") { val b = Sys.battery(act); "${b.level}% · ${b.status}" }
         p.addInfo("Battery health") { val b = Sys.battery(act); "${b.health} · ${"%.1f".format(b.tempC)}°C" }
         p.addBar("Memory", { Sys.memory(act) }) { Sys.fmtBytes(it) }

@@ -20,32 +20,38 @@ x() { echo $(( W * $1 / 100 )); }; y() { echo $(( H * $1 / 100 )); }
 swipe() { adb shell input swipe $(x $1) $(y $2) $(x $3) $(y $4) ${5:-350}; }
 focus() { adb shell dumpsys window | grep -E "mCurrentFocus" | head -1; }
 
-adb shell input keyevent KEYCODE_HOME; sleep 6
+adb shell input keyevent KEYCODE_HOME; sleep 8
 echo "focus after HOME: $(focus)" | tee -a "$OUT/summary.txt"
-snap 01_home 3
-swipe 50 85 50 30 300; snap 02_drawer_open 3                      # swipe up: app drawer
-adb shell input keyevent KEYCODE_BACK; sleep 1
-swipe 85 8 85 60 350;  snap 03_control_center 3                   # swipe down, top-right: Control Center
-adb shell input keyevent KEYCODE_BACK; sleep 1
-swipe 15 8 15 60 350;  snap 04_notifications 3                    # swipe down, top-left: notifications
-adb shell input keyevent KEYCODE_BACK; sleep 1
-swipe 20 50 85 50 250; snap 05_today_page 3                       # swipe right: Today page
-swipe 85 50 20 50 250; sleep 1
-adb shell input swipe $(x 50) $(y 30) $(x 50) $(y 30) 800; snap 06_longpress_empty 2   # long-press empty space: home menu
-adb shell input keyevent KEYCODE_BACK; sleep 1
-adb shell am start -n $PKG/.settings.SettingsActivity; snap 07_settings 4
-adb shell input swipe $(x 50) $(y 80) $(x 50) $(y 20) 400; snap 08_settings_scrolled 2
-adb shell input keyevent KEYCODE_BACK; sleep 1
-adb shell am start -n $PKG/.controlcenter.ControlCenterActivity; snap 09_cc_standalone 4
-adb shell input tap $(x 50) $(y 92); sleep 1; snap 10_cc_after_tap_outside 1
-# live-setting check: brightness slider (WRITE_SETTINGS granted via appops) - read value before/after dragging the tall slider
+snap 01_home 4
+# NOTE: the CI emulator renders in software (~5x slower than a phone), so every step waits generously.
+swipe 50 85 50 30 300; snap 02_drawer_open 6                      # swipe up: app drawer
+adb shell input keyevent KEYCODE_BACK; sleep 5
+swipe 85 8 85 60 350;  snap 03_control_center 6                   # swipe down, top-right: Control Center
+adb shell input keyevent KEYCODE_BACK; sleep 5
+swipe 15 8 15 60 350;  snap 04_notifications 6                    # swipe down, top-left: notifications
+adb shell input keyevent KEYCODE_BACK; sleep 5
+swipe 50 40 50 75 350; snap 05_search_gesture 6                   # swipe down elsewhere: search
+adb shell input text "cal"; snap 06_search_typed 4
+adb shell input keyevent KEYCODE_BACK; sleep 3; adb shell input keyevent KEYCODE_BACK; sleep 5
+swipe 20 50 85 50 250; snap 07_today_page 5                       # swipe right: Today page
+adb shell input keyevent KEYCODE_HOME; sleep 5
+adb shell input swipe $(x 50) $(y 55) $(x 50) $(y 55) 900; snap 08_longpress_empty 4   # long-press empty space: home menu
+adb shell input keyevent KEYCODE_BACK; sleep 3
+adb shell input swipe $(x 12) $(y 13) $(x 12) $(y 13) 700; snap 09_icon_menu 4          # long-press an icon: quick menu
+adb shell input keyevent KEYCODE_BACK; sleep 3
+adb shell input draganddrop $(x 12) $(y 13) $(x 37) $(y 13) 2500 > "$OUT/drag.txt" 2>&1; snap 10_drag_to_folder 6
+adb shell am start -n $PKG/.settings.SettingsActivity; snap 11_settings 6
+adb shell input swipe $(x 50) $(y 80) $(x 50) $(y 15) 500; snap 12_settings_scrolled 4
+adb shell input keyevent KEYCODE_BACK; sleep 3
+adb shell am start -n $PKG/.controlcenter.ControlCenterActivity; snap 13_cc_standalone 7
+adb shell input keyevent KEYCODE_BACK; sleep 4
+# live-setting check: drag the tall brightness slider (WRITE_SETTINGS granted via appops) and read the real system value back
 B0=$(adb shell settings get system screen_brightness)
-adb shell input keyevent KEYCODE_HOME; sleep 2; swipe 85 8 85 60 300; sleep 3
-adb shell input swipe $(x 13) $(y 52) $(x 13) $(y 36) 500; sleep 1
+adb shell input keyevent KEYCODE_HOME; sleep 4; swipe 85 8 85 60 300; sleep 6
+adb shell input swipe $(x 13) $(y 48) $(x 13) $(y 31) 600; sleep 3
 B1=$(adb shell settings get system screen_brightness)
 echo "brightness before=$B0 after-slider-drag=$B1" | tee -a "$OUT/summary.txt"
-snap 11_cc_brightness 1
-adb shell input keyevent KEYCODE_BACK; sleep 1
+snap 14_cc_brightness 3
 adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" | head -2 > "$OUT/resumed.txt"
 adb shell dumpsys meminfo $PKG | grep -E "TOTAL|Java Heap|Native Heap|Graphics" | head -6 > "$OUT/meminfo.txt"
 adb shell dumpsys gfxinfo $PKG | grep -E "Total frames|Janky|50th|90th|95th|99th" > "$OUT/gfxinfo.txt"
