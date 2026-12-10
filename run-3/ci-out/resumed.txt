@@ -1,0 +1,1 @@
+    mResumedActivity: ActivityRecord{ee6124c u0 com.liquidos.launcher/.LauncherActivity t6}
