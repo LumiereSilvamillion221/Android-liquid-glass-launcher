@@ -38,8 +38,8 @@ This document records, for every requested capability, **how Android 10 treats i
 | **Airplane mode** | 2 (direct = 5) | reads state; opens airplane/wireless settings; writing needs `WRITE_SECURE_SETTINGS` | ✅ opens Android network settings |
 | **Hotspot** | 2 (OEM dependent) | no public tethering API; tries the OEM tether screen, falls back to wireless settings | 🟡 varies by device |
 | Location, battery saver, display, sound, device info, system dark mode | 2 | matching `ACTION_*_SETTINGS` intents | 🟡 |
-| **Brightness**, auto‑brightness, **auto‑rotate**, screen timeout | 3 | `Settings.System` writes after the user grants *Modify system settings*; tile shows a lock badge until then | ✅ brightness 102→199; ✅ rotation 0→1 |
-| **Do Not Disturb** | 3 | `setInterruptionFilter` after *Do Not Disturb access* | ✅ `zen_mode` 0→1 |
+| **Brightness**, auto‑brightness, **auto‑rotate**, screen timeout | 3 | `Settings.System` writes after the user grants *Modify system settings*; tile shows a lock badge until then | ✅ brightness slider changes the real system value (e.g. 102→217); ✅ rotation tile flips `accelerometer_rotation` |
+| **Do Not Disturb** | 3 | `setInterruptionFilter` after *Do Not Disturb access* | ✅ tile flips `zen_mode` (0→1) once DND access is granted |
 | **Notifications** (cards, grouping, dismiss, clear all, count, badges) | 3 | `NotificationListenerService` + explanation card before asking | ✅ listener access granted, real notifications captured, grouped, count shown; 🟡 swipe‑to‑dismiss / clear‑all not driven |
 | Control Center from anywhere | 2/3 | standalone translucent activity + Quick Settings tile + app shortcut | ✅ activity opens over the launcher; 🟡 tile (shell can't click it on API 29) |
 | Wallpaper | 1 | built‑in gradients, picked photo (document picker, no permission), or device wallpaper (needs READ_EXTERNAL_STORAGE on Android 10) | ✅ presets; 🟡 photo / device wallpaper |
