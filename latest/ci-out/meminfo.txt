@@ -1,6 +1,0 @@
-  Native Heap    35169    35068        0        0    35804    33939     1864
-        TOTAL    48057    41472      360       40    39758    35932     3825
-           Java Heap:     4808
-         Native Heap:    35068
-            Graphics:        0
-               TOTAL:    48057      TOTAL SWAP (KB):       40
