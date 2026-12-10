@@ -1,0 +1,33 @@
+API level: 29
+Device: Android SDK built for x86_64
+Performing Streamed Install
+Success
+HOME resolves to: com.liquidos.launcher/.LauncherActivity
+Screen: 1080x2280
+focus after HOME:   mCurrentFocus=Window{a1b28ff u0 com.liquidos.launcher/com.liquidos.launcher.LauncherActivity}
+rotation tile: accelerometer_rotation 0 -> 0
+DND tile: zen_mode 0 -> 0
+wifi tile opened:     mResumedActivity: ActivityRecord{1e4038d u0 com.android.email/.activity.setup.AccountSetupFinal t9}
+airplane tile opened:     mResumedActivity: ActivityRecord{77e138b u0 com.android.contacts/.activities.PeopleActivity t10}
+brightness before=102 after-slider-drag=220
+Performing Streamed Install
+Success
+release focus:   mCurrentFocus=Window{3c043e5 u0 com.liquidos.launcher/com.liquidos.launcher.LauncherActivity}
+release crash lines: 0
+--- crash buffer lines: 0
+--- resumed:
+    mResumedActivity: ActivityRecord{ba51cc7 u0 com.liquidos.launcher/.LauncherActivity t6}
+--- meminfo:
+  Native Heap    35169    35068        0        0    35804    33939     1864
+        TOTAL    48057    41472      360       40    39758    35932     3825
+           Java Heap:     4808
+         Native Heap:    35068
+            Graphics:        0
+               TOTAL:    48057      TOTAL SWAP (KB):       40
+--- gfxinfo:
+Total frames rendered: 47
+Janky frames: 47 (100.00%)
+50th percentile: 250ms
+90th percentile: 600ms
+95th percentile: 950ms
+99th percentile: 1600ms
