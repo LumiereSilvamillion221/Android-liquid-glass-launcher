@@ -42,7 +42,7 @@ class NotifCard(ctx: Context, val sbn: StatusBarNotification, private val icon: 
         if (icon != null) { val iv = ImageView(ctx); iv.setImageDrawable(icon); top.addView(iv, LayoutParams(18.dpi, 18.dpi).apply { rightMargin = 8.dpi }) }
         val an = TextView(ctx); an.text = appName.uppercase(); an.setTextColor(t.textDim); an.textSize = 11.5f; an.maxLines = 1; an.letterSpacing = 0.04f
         top.addView(an, LayoutParams(0, -2, 1f))
-        val tm = TextView(ctx); tm.text = DateUtils.getRelativeTimeSpanString(sbn.postTime, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_RELATIVE); tm.setTextColor(t.textDim); tm.textSize = 11.5f
+        val tm = TextView(ctx); tm.text = if (System.currentTimeMillis() - sbn.postTime < 60_000) "now" else DateUtils.getRelativeTimeSpanString(sbn.postTime, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS, DateUtils.FORMAT_ABBREV_RELATIVE); tm.setTextColor(t.textDim); tm.textSize = 11.5f
         top.addView(tm)
         addView(top)
         if (title.isNotEmpty()) { val tv = TextView(ctx); tv.text = title; tv.setTextColor(t.text); tv.textSize = 15.5f; tv.typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL); tv.maxLines = 1; tv.ellipsize = TextUtils.TruncateAt.END
