@@ -65,7 +65,9 @@ adb shell dumpsys activity activities | grep -E "mResumedActivity" | head -1 >> 
 adb shell input keyevent KEYCODE_BACK; sleep 4
 # Control Center claims: direct toggles change real settings; restricted tiles open Android's own panels
 adb shell cmd notification allow_dnd $PKG > "$OUT/dnd_grant.txt" 2>&1
-adb shell input keyevent KEYCODE_HOME; sleep 4; swipe 85 8 85 60 300; sleep 7
+# open the Control Center via its standalone activity (deterministic; the gesture path is covered by step 03)
+adb shell input keyevent KEYCODE_HOME; sleep 5
+adb shell am start -n $PKG/.controlcenter.ControlCenterActivity; sleep 10
 R0=$(adb shell settings get system accelerometer_rotation)
 adb shell input tap $(x 62) $(y 12); sleep 3
 R1=$(adb shell settings get system accelerometer_rotation)
@@ -80,7 +82,7 @@ echo "wifi tile opened: $(adb shell dumpsys activity activities | grep -E 'mResu
 adb shell input keyevent KEYCODE_BACK; sleep 4
 adb shell input tap $(x 17) $(y 12); sleep 6; snap 22_airplane_settings 2
 echo "airplane tile opened: $(adb shell dumpsys activity activities | grep -E 'mResumedActivity' | head -1)" | tee -a "$OUT/summary.txt"
-adb shell input keyevent KEYCODE_BACK; sleep 3; adb shell input keyevent KEYCODE_HOME; sleep 4
+adb shell input keyevent KEYCODE_BACK; sleep 3; adb shell input keyevent KEYCODE_BACK; sleep 3; adb shell input keyevent KEYCODE_HOME; sleep 4
 adb shell cmd notification disallow_dnd $PKG >/dev/null 2>&1; adb shell settings put global zen_mode 0
 # live-setting check: drag the tall brightness slider (WRITE_SETTINGS granted via appops) and read the real system value back
 B0=$(adb shell settings get system screen_brightness)
