@@ -40,10 +40,28 @@ adb shell input keyevent KEYCODE_BACK; sleep 3
 adb shell input swipe $(x 12) $(y 13) $(x 12) $(y 13) 700; snap 09_icon_menu 4          # long-press an icon: quick menu
 adb shell input keyevent KEYCODE_BACK; sleep 3
 adb shell input draganddrop $(x 12) $(y 13) $(x 37) $(y 13) 2500 > "$OUT/drag.txt" 2>&1; snap 10_drag_to_folder 6
+# hold-to-merge: press+hold Gallery, move onto Contacts, hover, release -> should create a folder
+X1=$(x 12); Y1=$(y 13); X2=$(x 37)
+adb shell "input motionevent DOWN $X1 $Y1; sleep 1.2; input motionevent MOVE $((X1+40)) $Y1; sleep 0.4; input motionevent MOVE $((X2-30)) $Y1; sleep 0.4; input motionevent MOVE $X2 $Y1; sleep 1.8; input motionevent UP $X2 $Y1" > "$OUT/merge.txt" 2>&1
+snap 10b_folder_created 6
+adb shell input tap $X1 $Y1; snap 10c_folder_open 6
+adb shell input keyevent KEYCODE_BACK; sleep 4
 adb shell am start -n $PKG/.settings.SettingsActivity; snap 11_settings 6
 adb shell input swipe $(x 50) $(y 80) $(x 50) $(y 15) 500; snap 12_settings_scrolled 4
 adb shell input keyevent KEYCODE_BACK; sleep 3
 adb shell am start -n $PKG/.controlcenter.ControlCenterActivity; snap 13_cc_standalone 7
+adb shell input keyevent KEYCODE_BACK; sleep 4
+# notification listener path: grant access via shell, post notifications, open the panel
+adb shell cmd notification allow_listener $PKG/com.liquidos.launcher.notifications.LiquidNotificationService > "$OUT/listener.txt" 2>&1
+sleep 3
+adb shell cmd notification post -S bigtext -t "Liquid test" tagA "Hello from the emulator. This should appear as a glass card." >> "$OUT/listener.txt" 2>&1
+adb shell cmd notification post -S bigtext -t "Second notification" tagB "Same app, so these are grouped." >> "$OUT/listener.txt" 2>&1
+adb shell input keyevent KEYCODE_HOME; sleep 5; snap 15_home_with_notif_pill 4
+swipe 15 8 15 60 350; snap 16_notifications_with_cards 7
+adb shell input keyevent KEYCODE_BACK; sleep 5
+# Quick Settings tile: click it from the shell (if supported on API 29)
+adb shell cmd statusbar click-tile $PKG/.controlcenter.LiquidTileService > "$OUT/tile.txt" 2>&1; snap 17_after_tile_click 6
+adb shell dumpsys activity activities | grep -E "mResumedActivity" | head -1 >> "$OUT/tile.txt"
 adb shell input keyevent KEYCODE_BACK; sleep 4
 # live-setting check: drag the tall brightness slider (WRITE_SETTINGS granted via appops) and read the real system value back
 B0=$(adb shell settings get system screen_brightness)
@@ -53,6 +71,15 @@ B1=$(adb shell settings get system screen_brightness)
 echo "brightness before=$B0 after-slider-drag=$B1" | tee -a "$OUT/summary.txt"
 snap 14_cc_brightness 3
 adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" | head -2 > "$OUT/resumed.txt"
+adb logcat -c
+REL=$(ls dist/*release*.apk | head -1)
+adb install -r -g "$REL" > "$OUT/install_release.txt" 2>&1; cat "$OUT/install_release.txt" | tee -a "$OUT/summary.txt"
+adb shell input keyevent KEYCODE_HOME; sleep 8
+echo "release focus: $(focus)" | tee -a "$OUT/summary.txt"
+snap 18_release_home 5
+swipe 85 8 85 60 350; snap 19_release_control_center 7
+adb shell input keyevent KEYCODE_BACK; sleep 4
+adb logcat -d -b crash > "$OUT/crash_release.txt" 2>&1; echo "release crash lines: $(wc -l < $OUT/crash_release.txt)" | tee -a "$OUT/summary.txt"
 adb shell dumpsys meminfo $PKG | grep -E "TOTAL|Java Heap|Native Heap|Graphics" | head -6 > "$OUT/meminfo.txt"
 adb shell dumpsys gfxinfo $PKG | grep -E "Total frames|Janky|50th|90th|95th|99th" > "$OUT/gfxinfo.txt"
 adb logcat -d -b crash > "$OUT/crash.txt" 2>&1

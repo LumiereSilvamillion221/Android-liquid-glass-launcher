@@ -62,7 +62,7 @@ class GlassPainter(private val v: View) {
     private fun buildShadow(t: GlassTheme) {
         if (w == shadowW && h == shadowH && Themes.version == shadowVer && radius == shadowR) return
         shadowW = w; shadowH = h; shadowVer = Themes.version; shadowR = radius
-        val pad = 16.dp
+        val pad = 26.dp
         val bw = (w + 2 * pad).toInt(); val bh = (h + 2 * pad).toInt()
         if (w <= 0 || h <= 0 || bw * bh > 2_500_000) { shadowBmp = null; return }
         val b = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888)
@@ -81,7 +81,7 @@ class GlassPainter(private val v: View) {
         val t = Themes.current
         rebuildGradients(t)
         rect.set(0f, 0f, w.toFloat(), h.toFloat())
-        if (shadow) { buildShadow(t); shadowBmp?.let { c.drawBitmap(it, -16.dp, -16.dp, shadowPaint) } }
+        if (shadow) { buildShadow(t); shadowBmp?.let { c.drawBitmap(it, -26.dp, -26.dp, shadowPaint) } }
 
         val bl = Backdrop.blur
         if (bl != null && Backdrop.viewW > 0) {
