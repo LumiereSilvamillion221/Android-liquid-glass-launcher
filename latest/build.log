@@ -61,6 +61,9 @@ Daemon will be stopped at the end of the build
 > Task :app:processReleaseMainManifest FROM-CACHE
 > Task :app:processReleaseManifest FROM-CACHE
 > Task :app:processReleaseManifestForPackage FROM-CACHE
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
 > Task :app:processReleaseResources FROM-CACHE
 > Task :app:compileReleaseKotlin FROM-CACHE
 > Task :app:javaPreCompileRelease FROM-CACHE
@@ -75,14 +78,11 @@ Daemon will be stopped at the end of the build
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
 > Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets FROM-CACHE
 > Task :app:mergeReleaseJavaResource
-> Task :app:packageDebug
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
+> Task :app:extractReleaseVersionControlInfo
 > Task :app:minifyReleaseWithR8 FROM-CACHE
 > Task :app:compileReleaseArtProfile FROM-CACHE
-> Task :app:compressReleaseAssets FROM-CACHE
-> Task :app:extractReleaseVersionControlInfo
 > Task :app:processApplicationManifestReleaseForBundle
 > Task :app:bundleReleaseResources FROM-CACHE
 > Task :app:shrinkReleaseRes FROM-CACHE
@@ -95,7 +95,7 @@ Daemon will be stopped at the end of the build
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796895400210.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796895878924.json
 
-BUILD SUCCESSFUL in 15s
+BUILD SUCCESSFUL in 13s
 76 actionable tasks: 38 executed, 38 from cache
