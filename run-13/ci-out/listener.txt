@@ -1,0 +1,4 @@
+posting:
+  Notification(channel=shellcmd pri=0 contentView=null vibrate=null sound=null defaults=0x0 flags=0x0 color=0x00000000 vis=PRIVATE)
+posting:
+  Notification(channel=shellcmd pri=0 contentView=null vibrate=null sound=null defaults=0x0 flags=0x0 color=0x00000000 vis=PRIVATE)
