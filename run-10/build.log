@@ -1,0 +1,390 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.7/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :controlcenter:preBuild UP-TO-DATE
+> Task :controlcenter:preDebugBuild UP-TO-DATE
+> Task :glass:preBuild UP-TO-DATE
+> Task :glass:preDebugBuild UP-TO-DATE
+> Task :controlcenter:writeDebugAarMetadata
+> Task :app:generateDebugResValues FROM-CACHE
+> Task :glass:writeDebugAarMetadata
+> Task :controlcenter:generateDebugResValues FROM-CACHE
+> Task :app:checkDebugAarMetadata
+> Task :controlcenter:generateDebugResources
+> Task :controlcenter:packageDebugResources
+> Task :glass:generateDebugResValues FROM-CACHE
+> Task :glass:generateDebugResources
+> Task :glass:packageDebugResources
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug FROM-CACHE
+> Task :controlcenter:extractDeepLinksDebug FROM-CACHE
+> Task :glass:extractDeepLinksDebug FROM-CACHE
+> Task :app:parseDebugLocalResources
+> Task :controlcenter:processDebugManifest
+> Task :glass:processDebugManifest
+> Task :controlcenter:compileDebugLibraryResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :controlcenter:parseDebugLocalResources
+> Task :glass:compileDebugLibraryResources
+> Task :controlcenter:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :glass:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :glass:javaPreCompileDebug FROM-CACHE
+> Task :controlcenter:javaPreCompileDebug FROM-CACHE
+> Task :app:javaPreCompileDebug FROM-CACHE
+> Task :glass:parseDebugLocalResources
+> Task :controlcenter:generateDebugRFile
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :glass:generateDebugRFile
+> Task :controlcenter:mergeDebugShaders
+> Task :app:processDebugResources
+> Task :controlcenter:compileDebugShaders NO-SOURCE
+> Task :controlcenter:generateDebugAssets UP-TO-DATE
+> Task :controlcenter:packageDebugAssets
+> Task :glass:mergeDebugShaders
+> Task :glass:compileDebugShaders NO-SOURCE
+> Task :glass:generateDebugAssets UP-TO-DATE
+> Task :glass:packageDebugAssets
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets FROM-CACHE
+> Task :app:desugarDebugFileDependencies FROM-CACHE
+> Task :app:mergeDebugStartupProfile
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeExtDexDebug FROM-CACHE
+> Task :controlcenter:mergeDebugJniLibFolders
+> Task :controlcenter:mergeDebugNativeLibs NO-SOURCE
+> Task :controlcenter:copyDebugJniLibsProjectOnly
+> Task :glass:mergeDebugJniLibFolders
+> Task :glass:mergeDebugNativeLibs NO-SOURCE
+> Task :glass:copyDebugJniLibsProjectOnly
+> Task :app:validateSigningDebug
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :ccapp:preBuild UP-TO-DATE
+> Task :ccapp:preDebugBuild UP-TO-DATE
+> Task :ccapp:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :ccapp:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ccapp:checkDebugAarMetadata
+> Task :ccapp:generateDebugResValues FROM-CACHE
+> Task :ccapp:mapDebugSourceSetPaths
+> Task :ccapp:generateDebugResources
+> Task :ccapp:mergeDebugResources
+> Task :ccapp:packageDebugResources
+> Task :ccapp:createDebugCompatibleScreenManifests
+> Task :ccapp:parseDebugLocalResources
+> Task :ccapp:extractDeepLinksDebug FROM-CACHE
+> Task :ccapp:processDebugMainManifest
+> Task :ccapp:processDebugManifest
+> Task :ccapp:processDebugManifestForPackage
+> Task :ccapp:javaPreCompileDebug FROM-CACHE
+> Task :ccapp:mergeDebugShaders
+> Task :ccapp:compileDebugShaders NO-SOURCE
+> Task :ccapp:generateDebugAssets UP-TO-DATE
+> Task :ccapp:mergeDebugAssets
+> Task :ccapp:compressDebugAssets FROM-CACHE
+> Task :ccapp:desugarDebugFileDependencies FROM-CACHE
+> Task :ccapp:checkDebugDuplicateClasses
+> Task :ccapp:mergeDebugStartupProfile
+> Task :ccapp:mergeExtDexDebug FROM-CACHE
+> Task :ccapp:mergeDebugJniLibFolders
+> Task :ccapp:mergeDebugNativeLibs NO-SOURCE
+> Task :ccapp:stripDebugDebugSymbols NO-SOURCE
+> Task :ccapp:validateSigningDebug
+> Task :ccapp:writeDebugAppMetadata
+> Task :ccapp:writeDebugSigningConfigVersions
+> Task :controlcenter:stripDebugDebugSymbols NO-SOURCE
+> Task :controlcenter:copyDebugJniLibsProjectAndLocalJars
+> Task :controlcenter:extractDeepLinksForAarDebug
+> Task :controlcenter:prepareDebugArtProfile
+> Task :ccapp:processDebugResources
+> Task :controlcenter:prepareLintJarForPublish
+> Task :glass:stripDebugDebugSymbols NO-SOURCE
+> Task :glass:copyDebugJniLibsProjectAndLocalJars
+> Task :glass:extractDeepLinksForAarDebug FROM-CACHE
+> Task :glass:prepareDebugArtProfile
+> Task :glass:prepareLintJarForPublish
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:mergeReleaseJniLibFolders
+> Task :controlcenter:preReleaseBuild UP-TO-DATE
+> Task :controlcenter:mergeReleaseJniLibFolders
+> Task :controlcenter:mergeReleaseNativeLibs NO-SOURCE
+> Task :controlcenter:copyReleaseJniLibsProjectOnly
+> Task :glass:preReleaseBuild UP-TO-DATE
+> Task :glass:mergeReleaseJniLibFolders
+> Task :glass:mergeReleaseNativeLibs NO-SOURCE
+> Task :glass:copyReleaseJniLibsProjectOnly
+> Task :controlcenter:generateReleaseResValues FROM-CACHE
+> Task :app:mergeReleaseNativeLibs NO-SOURCE
+> Task :app:stripReleaseDebugSymbols NO-SOURCE
+> Task :app:extractReleaseNativeSymbolTables NO-SOURCE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :controlcenter:generateReleaseResources
+> Task :controlcenter:packageReleaseResources
+> Task :controlcenter:parseReleaseLocalResources FROM-CACHE
+> Task :controlcenter:generateReleaseRFile FROM-CACHE
+> Task :glass:generateReleaseResValues FROM-CACHE
+> Task :glass:generateReleaseResources
+> Task :glass:packageReleaseResources
+> Task :glass:parseReleaseLocalResources FROM-CACHE
+> Task :glass:generateReleaseRFile FROM-CACHE
+> Task :glass:javaPreCompileRelease FROM-CACHE
+> Task :controlcenter:javaPreCompileRelease FROM-CACHE
+> Task :app:buildKotlinToolingMetadata
+> Task :app:checkReleaseDuplicateClasses
+> Task :controlcenter:writeReleaseAarMetadata
+> Task :glass:writeReleaseAarMetadata
+> Task :app:generateReleaseResValues FROM-CACHE
+> Task :app:checkReleaseAarMetadata
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources
+> Task :app:packageReleaseResources
+> Task :app:parseReleaseLocalResources FROM-CACHE
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease FROM-CACHE
+> Task :app:mergeReleaseResources
+> Task :controlcenter:extractDeepLinksRelease FROM-CACHE
+> Task :controlcenter:processReleaseManifest FROM-CACHE
+> Task :glass:extractDeepLinksRelease FROM-CACHE
+> Task :glass:processReleaseManifest FROM-CACHE
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:javaPreCompileRelease FROM-CACHE
+> Task :controlcenter:prepareReleaseArtProfile
+> Task :glass:prepareReleaseArtProfile
+> Task :app:processReleaseManifestForPackage
+> Task :app:mergeReleaseArtProfile
+> Task :app:extractProguardFiles
+> Task :app:mergeReleaseStartupProfile
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :controlcenter:mergeReleaseShaders
+> Task :controlcenter:compileReleaseShaders NO-SOURCE
+> Task :controlcenter:generateReleaseAssets UP-TO-DATE
+> Task :controlcenter:packageReleaseAssets
+> Task :glass:mergeReleaseShaders
+> Task :glass:compileReleaseShaders NO-SOURCE
+> Task :glass:generateReleaseAssets UP-TO-DATE
+> Task :glass:packageReleaseAssets
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets FROM-CACHE
+> Task :app:processReleaseResources
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processApplicationManifestReleaseForBundle
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :ccapp:preReleaseBuild UP-TO-DATE
+> Task :ccapp:mergeReleaseJniLibFolders
+> Task :ccapp:mergeReleaseNativeLibs NO-SOURCE
+> Task :ccapp:stripReleaseDebugSymbols NO-SOURCE
+> Task :ccapp:extractReleaseNativeSymbolTables NO-SOURCE
+> Task :ccapp:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :ccapp:buildKotlinToolingMetadata
+> Task :app:bundleReleaseResources
+> Task :ccapp:checkReleaseDuplicateClasses
+> Task :ccapp:generateReleaseResValues FROM-CACHE
+> Task :ccapp:checkReleaseAarMetadata
+> Task :ccapp:mapReleaseSourceSetPaths
+> Task :ccapp:generateReleaseResources
+> Task :ccapp:packageReleaseResources
+> Task :ccapp:mergeReleaseResources
+> Task :ccapp:parseReleaseLocalResources FROM-CACHE
+> Task :ccapp:createReleaseCompatibleScreenManifests
+> Task :ccapp:extractDeepLinksRelease FROM-CACHE
+> Task :ccapp:processReleaseMainManifest
+> Task :ccapp:processReleaseManifest
+> Task :ccapp:javaPreCompileRelease FROM-CACHE
+> Task :ccapp:mergeReleaseArtProfile
+> Task :ccapp:processReleaseManifestForPackage
+> Task :ccapp:extractProguardFiles
+> Task :ccapp:mergeReleaseStartupProfile
+> Task :ccapp:mergeReleaseShaders
+> Task :ccapp:compileReleaseShaders NO-SOURCE
+> Task :ccapp:generateReleaseAssets UP-TO-DATE
+> Task :ccapp:mergeReleaseAssets
+> Task :ccapp:compressReleaseAssets FROM-CACHE
+> Task :ccapp:extractReleaseVersionControlInfo
+> Task :ccapp:processApplicationManifestReleaseForBundle
+> Task :ccapp:collectReleaseDependencies
+> Task :ccapp:sdkReleaseDependencyData
+> Task :ccapp:validateSigningRelease
+> Task :ccapp:writeReleaseAppMetadata
+> Task :ccapp:writeReleaseSigningConfigVersions
+> Task :controlcenter:stripReleaseDebugSymbols NO-SOURCE
+> Task :controlcenter:copyReleaseJniLibsProjectAndLocalJars
+> Task :controlcenter:extractDeepLinksForAarRelease FROM-CACHE
+> Task :controlcenter:mapReleaseSourceSetPaths
+> Task :ccapp:processReleaseResources
+> Task :controlcenter:mergeReleaseResources
+> Task :glass:compileReleaseLibraryResources
+> Task :ccapp:bundleReleaseResources
+> Task :glass:stripReleaseDebugSymbols NO-SOURCE
+> Task :glass:copyReleaseJniLibsProjectAndLocalJars
+> Task :glass:extractDeepLinksForAarRelease FROM-CACHE
+> Task :glass:mapReleaseSourceSetPaths
+> Task :glass:mergeReleaseResources
+> Task :controlcenter:verifyReleaseResources
+> Task :glass:verifyReleaseResources
+
+> Task :glass:compileDebugKotlin
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/glass/src/main/java/com/liquidos/core/GlassActivity.kt:38:22 'static field SYSTEM_UI_FLAG_LAYOUT_STABLE: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/glass/src/main/java/com/liquidos/core/GlassActivity.kt:38:59 'static field SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/glass/src/main/java/com/liquidos/core/GlassActivity.kt:38:100 'static field SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/glass/src/main/java/com/liquidos/core/GlassActivity.kt:39:49 'static field SYSTEM_UI_FLAG_LIGHT_STATUS_BAR: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/glass/src/main/java/com/liquidos/core/GlassActivity.kt:39:89 'static field SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/glass/src/main/java/com/liquidos/core/GlassActivity.kt:40:26 'var systemUiVisibility: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/glass/src/main/java/com/liquidos/core/Util.kt:11:79 'field scaledDensity: Float' is deprecated. Deprecated in Java.
+
+> Task :glass:compileReleaseKotlin
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/glass/src/main/java/com/liquidos/core/GlassActivity.kt:38:22 'static field SYSTEM_UI_FLAG_LAYOUT_STABLE: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/glass/src/main/java/com/liquidos/core/GlassActivity.kt:38:59 'static field SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/glass/src/main/java/com/liquidos/core/GlassActivity.kt:38:100 'static field SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/glass/src/main/java/com/liquidos/core/GlassActivity.kt:39:49 'static field SYSTEM_UI_FLAG_LIGHT_STATUS_BAR: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/glass/src/main/java/com/liquidos/core/GlassActivity.kt:39:89 'static field SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/glass/src/main/java/com/liquidos/core/GlassActivity.kt:40:26 'var systemUiVisibility: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/glass/src/main/java/com/liquidos/core/Util.kt:11:79 'field scaledDensity: Float' is deprecated. Deprecated in Java.
+
+> Task :glass:compileDebugJavaWithJavac NO-SOURCE
+> Task :glass:bundleLibRuntimeToJarDebug
+> Task :glass:bundleLibCompileToJarDebug
+> Task :glass:processDebugJavaRes
+> Task :glass:bundleLibRuntimeToDirDebug
+
+> Task :controlcenter:compileDebugKotlin
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/controlcenter/src/main/java/com/liquidos/controlcenter/ControlCenterActivity.kt:16:50 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/controlcenter/src/main/java/com/liquidos/controlcenter/ControlCenterActivity.kt:16:65 'fun getRealMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/controlcenter/src/main/java/com/liquidos/controlcenter/ControlCenterActivity.kt:31:62 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/controlcenter/src/main/java/com/liquidos/controlcenter/ControlCenterActivity.kt:35:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/controlcenter/src/main/java/com/liquidos/controlcenter/ControlCenterOverlay.kt:41:9 'fun startActivityAndCollapse(p0: Intent!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/controlcenter/src/main/java/com/liquidos/system/Sys.kt:34:70 'static fun getDefaultAdapter(): BluetoothAdapter!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/controlcenter/src/main/java/com/liquidos/system/Sys.kt:38:100 'fun enable(): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/controlcenter/src/main/java/com/liquidos/system/Sys.kt:38:116 'fun disable(): Boolean' is deprecated. Deprecated in Java.
+
+> Task :glass:extractDebugAnnotations
+> Task :controlcenter:compileDebugJavaWithJavac NO-SOURCE
+> Task :controlcenter:bundleLibCompileToJarDebug
+> Task :controlcenter:bundleLibRuntimeToJarDebug
+> Task :controlcenter:processDebugJavaRes
+> Task :controlcenter:bundleLibRuntimeToDirDebug
+> Task :app:mergeLibDexDebug
+> Task :ccapp:mergeLibDexDebug
+> Task :controlcenter:extractDebugAnnotations
+> Task :controlcenter:mergeDebugGeneratedProguardFiles
+> Task :controlcenter:mergeDebugConsumerProguardFiles
+> Task :glass:mergeDebugGeneratedProguardFiles
+> Task :glass:mergeDebugConsumerProguardFiles
+> Task :glass:mergeDebugJavaResource
+> Task :controlcenter:mergeDebugJavaResource
+> Task :glass:syncDebugLibJars
+> Task :controlcenter:syncDebugLibJars
+> Task :controlcenter:bundleDebugAar
+> Task :controlcenter:assembleDebug
+> Task :glass:bundleDebugAar
+> Task :glass:assembleDebug
+> Task :glass:compileReleaseJavaWithJavac NO-SOURCE
+> Task :glass:mergeReleaseGeneratedProguardFiles
+> Task :glass:bundleLibCompileToJarRelease
+> Task :glass:exportReleaseConsumerProguardFiles
+> Task :glass:bundleLibRuntimeToJarRelease
+> Task :glass:processReleaseJavaRes
+> Task :glass:extractReleaseAnnotations
+> Task :glass:mergeReleaseConsumerProguardFiles
+> Task :glass:mergeReleaseJavaResource
+> Task :glass:syncReleaseLibJars
+> Task :glass:bundleReleaseAar
+> Task :glass:assembleRelease
+> Task :ccapp:compileDebugKotlin
+> Task :ccapp:compileDebugJavaWithJavac NO-SOURCE
+> Task :ccapp:dexBuilderDebug
+> Task :ccapp:mergeDebugGlobalSynthetics FROM-CACHE
+> Task :ccapp:processDebugJavaRes
+> Task :ccapp:mergeProjectDexDebug
+> Task :ccapp:mergeDebugJavaResource
+> Task :ccapp:packageDebug
+> Task :ccapp:createDebugApkListingFileRedirect
+> Task :ccapp:assembleDebug
+
+> Task :controlcenter:compileReleaseKotlin
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/controlcenter/src/main/java/com/liquidos/controlcenter/ControlCenterActivity.kt:16:50 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/controlcenter/src/main/java/com/liquidos/controlcenter/ControlCenterActivity.kt:16:65 'fun getRealMetrics(p0: DisplayMetrics!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/controlcenter/src/main/java/com/liquidos/controlcenter/ControlCenterActivity.kt:31:62 'fun overridePendingTransition(p0: Int, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/controlcenter/src/main/java/com/liquidos/controlcenter/ControlCenterActivity.kt:35:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/controlcenter/src/main/java/com/liquidos/controlcenter/ControlCenterOverlay.kt:41:9 'fun startActivityAndCollapse(p0: Intent!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/controlcenter/src/main/java/com/liquidos/system/Sys.kt:34:70 'static fun getDefaultAdapter(): BluetoothAdapter!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/controlcenter/src/main/java/com/liquidos/system/Sys.kt:38:100 'fun enable(): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/controlcenter/src/main/java/com/liquidos/system/Sys.kt:38:116 'fun disable(): Boolean' is deprecated. Deprecated in Java.
+
+> Task :controlcenter:compileReleaseJavaWithJavac NO-SOURCE
+> Task :controlcenter:mergeReleaseGeneratedProguardFiles
+> Task :controlcenter:exportReleaseConsumerProguardFiles
+> Task :controlcenter:bundleLibCompileToJarRelease
+> Task :controlcenter:bundleLibRuntimeToJarRelease
+> Task :controlcenter:processReleaseJavaRes
+> Task :controlcenter:extractReleaseAnnotations
+> Task :controlcenter:mergeReleaseConsumerProguardFiles
+> Task :controlcenter:mergeReleaseJavaResource
+> Task :controlcenter:syncReleaseLibJars
+> Task :controlcenter:bundleReleaseAar
+> Task :controlcenter:assembleRelease
+> Task :ccapp:compileReleaseKotlin
+> Task :ccapp:compileReleaseJavaWithJavac NO-SOURCE
+> Task :ccapp:expandReleaseArtProfileWildcards
+> Task :ccapp:mergeReleaseGeneratedProguardFiles
+> Task :ccapp:processReleaseJavaRes
+> Task :ccapp:mergeReleaseJavaResource
+
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/LauncherActivity.kt:29:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
+
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics FROM-CACHE
+> Task :app:processDebugJavaRes
+> Task :app:mergeDebugJavaResource
+> Task :app:mergeProjectDexDebug
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+
+> Task :app:compileReleaseKotlin
+w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/LauncherActivity.kt:29:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
+
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :app:expandReleaseArtProfileWildcards
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:processReleaseJavaRes
+> Task :app:mergeReleaseJavaResource
+> Task :ccapp:minifyReleaseWithR8
+> Task :ccapp:compileReleaseArtProfile
+> Task :ccapp:shrinkReleaseRes
+> Task :ccapp:optimizeReleaseResources
+> Task :ccapp:packageRelease
+> Task :ccapp:createReleaseApkListingFileRedirect
+> Task :ccapp:assembleRelease
+> Task :app:minifyReleaseWithR8
+> Task :app:compileReleaseArtProfile
+> Task :app:shrinkReleaseRes
+> Task :app:optimizeReleaseResources
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797057669876.json
+
+BUILD SUCCESSFUL in 1m 31s
+271 actionable tasks: 226 executed, 45 from cache
