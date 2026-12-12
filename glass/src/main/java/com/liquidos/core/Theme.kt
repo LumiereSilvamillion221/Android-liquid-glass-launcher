@@ -8,15 +8,15 @@ class GlassTheme(val dark: Boolean, val transparency: Int, val accent: Int) {
     val text: Int = if (dark) 0xFFFFFFFF.toInt() else 0xFF0D1626.toInt()
     val textDim: Int = text.withAlpha(0.62f)
     /** Cool-white material tint (glass LIFTS what is behind it instead of burying it in dark navy). */
-    val tintColor: Int = if (dark) 0xFFDCE6FF.toInt() else 0xFFFFFFFF.toInt()
+    val tintColor: Int = if (dark) 0xFFC9D6F8.toInt() else 0xFFFFFFFF.toInt()
     fun fillAlpha(transparency: Int = this.transparency): Float {
         val t = transparency / 100f
-        return if (dark) lerp(0.30f, 0.07f, t) else lerp(0.64f, 0.22f, t)
+        return if (dark) lerp(0.15f, 0.03f, t) else lerp(0.60f, 0.20f, t)
     }
     /** Darkening toward the bottom edge: gives the slab thickness. */
     fun shadeAlpha(transparency: Int = this.transparency): Float {
         val t = transparency / 100f
-        return if (dark) lerp(0.28f, 0.09f, t) else lerp(0.09f, 0.02f, t)
+        return if (dark) lerp(0.40f, 0.17f, t) else lerp(0.10f, 0.03f, t)
     }
     val sheenScale: Float = if (dark) 1f else 1.5f
     val sheenAlpha: Float = if (dark) 0.30f else 0.60f

@@ -3,7 +3,7 @@
 # drives the main gestures/screens with `adb input`, and records screenshots + logs for review.
 set +e
 OUT=ci-out; mkdir -p "$OUT"; PKG=com.liquidos.launcher
-APK=$(ls dist/*debug*.apk | head -1)
+APK=dist/LiquidOS-debug.apk
 echo "API level: $(adb shell getprop ro.build.version.sdk)" | tee "$OUT/summary.txt"
 echo "Device: $(adb shell getprop ro.product.model)" | tee -a "$OUT/summary.txt"
 adb install -r -g "$APK" > "$OUT/install.txt" 2>&1; cat "$OUT/install.txt" | tee -a "$OUT/summary.txt"
@@ -100,7 +100,7 @@ echo "brightness before=$B0 after-slider-drag=$B1" | tee -a "$OUT/summary.txt"
 snap 14_cc_brightness 3
 adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" | head -2 > "$OUT/resumed.txt"
 adb logcat -c
-REL=$(ls dist/*release*.apk | head -1)
+REL=dist/LiquidOS-release.apk
 adb install -r -g "$REL" > "$OUT/install_release.txt" 2>&1; cat "$OUT/install_release.txt" | tee -a "$OUT/summary.txt"
 adb shell input keyevent KEYCODE_HOME; sleep 8
 echo "release focus: $(focus)" | tee -a "$OUT/summary.txt"

@@ -70,7 +70,8 @@ class GlassPainter(private val v: View) {
         val e = (elevation * 10).toInt()
         if (w == shW && h == shH && radius.toInt() == shR && Themes.version == shVer && e == shE) return shBmp
         shW = w; shH = h; shR = radius.toInt(); shVer = Themes.version; shE = e
-        val pad = (20 + 14 * elevation).dp; shPad = pad
+        val evp = elevation.coerceIn(0.2f, 2f)
+        val pad = ((9 + 8 * evp) * 1.9f + (4 + 5 * evp) + 4).dp; shPad = pad
         val bw = (w + 2 * pad).toInt(); val bh = (h + 2 * pad).toInt()
         if (bw <= 0 || bh <= 0 || bw * bh > 3_500_000) { shBmp = null; return null }
         val key = "s$w,$h,${radius.toInt()},${Themes.version},$e"
@@ -104,14 +105,17 @@ class GlassPainter(private val v: View) {
         p.shader = BitmapShader(Noise.tile, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT); p.alpha = if (t.dark) 64 else 40
         c.drawRoundRect(rf, r, r, p)                                                                                   // frosted grain
         p.style = Paint.Style.STROKE
-        val sw = 7.dp; p.strokeWidth = sw; p.alpha = 255
-        p.shader = LinearGradient(0f, hf * 0.30f, 0f, hf, intArrayOf(0, Color.BLACK.withAlpha(0.30f)), null, Shader.TileMode.CLAMP)
-        c.drawRoundRect(sw / 2, sw / 2, wf - sw / 2, hf - sw / 2, r - sw / 2, r - sw / 2, p)                           // inner shadow = thickness
-        p.strokeWidth = 1.3f.dp
-        p.shader = LinearGradient(0f, hf * 0.78f, 0f, hf, intArrayOf(0, Color.WHITE.withAlpha(0.30f)), null, Shader.TileMode.CLAMP)
-        c.drawRoundRect(2.2f.dp, 2.2f.dp, wf - 2.2f.dp, hf - 2.2f.dp, r - 2.2f.dp, r - 2.2f.dp, p)                      // bounce light on the lower lip
-        p.shader = null; p.strokeWidth = 1f.dp; p.color = Color.BLACK.withAlpha(0.24f)
-        c.drawRoundRect(0.5f.dp, 0.5f.dp, wf - 0.5f.dp, hf - 0.5f.dp, r - 0.5f.dp, r - 0.5f.dp, p)                      // outer hairline: separation from bright content
+        // inner shadow as three stacked strokes -> smooth falloff (a single wide stroke reads as a hard bevel)
+        for ((wd, al) in listOf(9f to 0.07f, 5.5f to 0.10f, 2.5f to 0.12f)) {
+            val sw = wd.dp; p.strokeWidth = sw; p.alpha = 255
+            p.shader = LinearGradient(0f, hf * 0.45f, 0f, hf, intArrayOf(0, Color.BLACK.withAlpha(al)), null, Shader.TileMode.CLAMP)
+            c.drawRoundRect(sw / 2, sw / 2, wf - sw / 2, hf - sw / 2, r - sw / 2, r - sw / 2, p)
+        }
+        p.strokeWidth = 1.2f.dp
+        p.shader = LinearGradient(0f, hf * 0.8f, 0f, hf, intArrayOf(0, Color.WHITE.withAlpha(0.17f)), null, Shader.TileMode.CLAMP)
+        c.drawRoundRect(2.2f.dp, 2.2f.dp, wf - 2.2f.dp, hf - 2.2f.dp, r - 2.2f.dp, r - 2.2f.dp, p)
+        p.shader = null; p.strokeWidth = 1f.dp; p.color = Color.BLACK.withAlpha(0.17f)
+        c.drawRoundRect(0.5f.dp, 0.5f.dp, wf - 0.5f.dp, hf - 0.5f.dp, r - 0.5f.dp, r - 0.5f.dp, p)
         Cache.bmp.put(key, b); ovBmp = b; return b
     }
 
@@ -126,11 +130,12 @@ class GlassPainter(private val v: View) {
         val ra = t.rimAlpha; val sh = t.sheenScale
         rimP.strokeWidth = 1.4f.dp
         rimP.shader = LinearGradient(x0, y0, x1, y1, intArrayOf(Color.WHITE.withAlpha(ra), Color.WHITE.withAlpha(0.15f), Color.WHITE.withAlpha(0.08f), Color.WHITE.withAlpha(ra * 0.55f)), floatArrayOf(0f, 0.34f, 0.66f, 1f), Shader.TileMode.CLAMP)
-        innerP.strokeWidth = 8.dp
-        innerP.shader = LinearGradient(x0, y0, x1, y1, intArrayOf(Color.WHITE.withAlpha(0.22f * sh), Color.WHITE.withAlpha(0.05f), 0), floatArrayOf(0f, 0.38f, 0.75f), Shader.TileMode.CLAMP)
+        innerP.shader = LinearGradient(x0, y0, x1, y1, intArrayOf(Color.WHITE.withAlpha(0.30f * sh), Color.WHITE.withAlpha(0.06f), 0), floatArrayOf(0f, 0.38f, 0.75f), Shader.TileMode.CLAMP)
         prismP.strokeWidth = 1.1f.dp
         prismP.shader = LinearGradient(x0, y0, x1, y1, intArrayOf(0x6638D4FF, 0x00000000, 0x66FF5CC8), floatArrayOf(0f, 0.5f, 1f), Shader.TileMode.CLAMP)
     }
+
+    private val glowSteps = listOf(9f to 55, 5.5f to 95, 2.2f to 150)
 
     // ------------------------------------------------------------------ draw
     fun draw(c: Canvas) {
@@ -145,8 +150,7 @@ class GlassPainter(private val v: View) {
         if (accentFill != 0 && accentReveal > 0.001f) drawAccent(c)
         if (pressGlow > 0.01f) { glowP.color = Color.WHITE.withAlpha(0.22f * pressGlow); c.drawRoundRect(rect, radius, radius, glowP) }
         updateRims(t)
-        val r2 = innerP.strokeWidth / 2f
-        c.drawRoundRect(r2, r2, w - r2, h - r2, radius - r2, radius - r2, innerP)
+        for ((wd, al) in glowSteps) { innerP.strokeWidth = wd.dp; innerP.alpha = al; val r2 = innerP.strokeWidth / 2f; c.drawRoundRect(r2, r2, w - r2, h - r2, radius - r2, radius - r2, innerP) }
         val r3 = 1.6f.dp
         c.drawRoundRect(r3, r3, w - r3, h - r3, radius - r3, radius - r3, prismP)
         val r1 = rimP.strokeWidth / 2f + 0.3f.dp
@@ -156,7 +160,7 @@ class GlassPainter(private val v: View) {
     private fun drawBackdrop(c: Canvas, t: GlassTheme) {
         if (liftVer != Themes.version) {
             liftVer = Themes.version
-            val k = if (t.dark) 1.08f else 1.0f; val a = if (t.dark) 12f else 0f
+            val k = if (t.dark) 1.03f else 1.0f; val a = if (t.dark) 3f else 0f
             lift = ColorMatrixColorFilter(floatArrayOf(k, 0f, 0f, 0f, a, 0f, k, 0f, 0f, a, 0f, 0f, k, 0f, a, 0f, 0f, 0f, 1f, 0f))
         }
         val bl = Backdrop.blur
