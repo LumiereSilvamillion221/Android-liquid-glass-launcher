@@ -2,20 +2,32 @@ API level: 29
 Device: Android SDK built for x86_64
 Performing Streamed Install
 Success
-HOME resolves to: com.android.launcher3/.Launcher
+HOME resolves to: com.liquidos.launcher/.LauncherActivity
 Screen: 1080x2280
-focus after HOME:   mCurrentFocus=Window{30f6404 u0 com.android.launcher3/com.android.launcher3.Launcher}
-rotation tile: accelerometer_rotation 0 -> 0
+focus after HOME:   mCurrentFocus=Window{7d8caed u0 com.liquidos.launcher/com.liquidos.launcher.LauncherActivity}
+rotation tile: accelerometer_rotation 1 -> 1
 DND tile: zen_mode 0 -> 0
-wifi tile opened:     mResumedActivity: ActivityRecord{cfb50b0 u0 com.android.quicksearchbox/.SearchActivity t8}
-airplane tile opened:     mResumedActivity: ActivityRecord{76014b4 u0 com.android.launcher3/.Launcher t5}
-brightness before=102 after-slider-drag=102
+wifi tile opened:     mResumedActivity: ActivityRecord{3f0f852 u0 com.android.email/.activity.setup.AccountSetupFinal t8}
+airplane tile opened:     mResumedActivity: ActivityRecord{237ffa4 u0 com.android.contacts/.activities.PeopleActivity t9}
+brightness before=102 after-slider-drag=193
 Performing Streamed Install
 Success
-release focus:   mCurrentFocus=Window{30f6404 u0 com.android.launcher3/com.android.launcher3.Launcher}
+release focus:   mCurrentFocus=Window{aca8c85 u0 com.liquidos.launcher/com.liquidos.launcher.LauncherActivity}
 release crash lines: 0
 --- crash buffer lines: 0
 --- resumed:
-    mResumedActivity: ActivityRecord{76014b4 u0 com.android.launcher3/.Launcher t5}
+    mResumedActivity: ActivityRecord{ae8204 u0 com.liquidos.launcher/.LauncherActivity t6}
 --- meminfo:
+  Native Heap    61808    61724        0        3    62292    60637     1654
+        TOTAL    75261    68708      308       18    66900    62941     3958
+           Java Heap:     5340
+         Native Heap:    61724
+            Graphics:        0
+               TOTAL:    75261       TOTAL SWAP PSS:       18
 --- gfxinfo:
+Total frames rendered: 40
+Janky frames: 40 (100.00%)
+50th percentile: 600ms
+90th percentile: 950ms
+95th percentile: 1400ms
+99th percentile: 1600ms
