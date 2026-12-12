@@ -1,0 +1,30 @@
+12-12 11:43:08.566  1914  1954 I PackageManager: Update package com.liquidos.controlcenter code path from /data/app/com.liquidos.controlcenter-kzSYOoRYil-RkG7-GpcVsA== to /data/app/com.liquidos.controlcenter-ASPs20UOpUXbVcNGGfO6qg==; Retain data and using new
+12-12 11:43:08.566  1914  1954 I PackageManager: Update package com.liquidos.controlcenter resource path from /data/app/com.liquidos.controlcenter-kzSYOoRYil-RkG7-GpcVsA== to /data/app/com.liquidos.controlcenter-ASPs20UOpUXbVcNGGfO6qg==; Retain data and using new
+12-12 11:43:08.566  1914  1940 I ActivityManager: Force stopping com.liquidos.controlcenter appid=10116 user=-1: installPackageLI
+12-12 11:43:08.578  1914  1954 I PackageManager: Un-granting permission android.permission.WRITE_SETTINGS from package com.liquidos.controlcenter (protectionLevel=1218 flags=0x20483e44)
+12-12 11:43:08.587  1914  1954 I PackageManager.DexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/com.liquidos.controlcenter-ASPs20UOpUXbVcNGGfO6qg==/base.apk pkg=com.liquidos.controlcenter isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/com.liquidos.controlcenter-ASPs20UOpUXbVcNGGfO6qg==/oat classLoaderContext=PCL[]
+12-12 11:43:08.587  1786  2559 V installd: DexInv: --- BEGIN '/data/app/com.liquidos.controlcenter-ASPs20UOpUXbVcNGGfO6qg==/base.apk' ---
+12-12 11:43:08.594  4447  4447 I dex2oat : /apex/com.android.runtime/bin/dex2oat --input-vdex-fd=-1 --output-vdex-fd=10 --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/com.liquidos.controlcenter-ASPs20UOpUXbVcNGGfO6qg== --class-loader-context=PCL[] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+12-12 11:43:08.634  1786  2559 V installd: DexInv: --- END '/data/app/com.liquidos.controlcenter-ASPs20UOpUXbVcNGGfO6qg==/base.apk' (success) ---
+12-12 11:43:08.639  1914  1954 I ActivityManager: Force stopping com.liquidos.controlcenter appid=10116 user=0: pkg removed
+12-12 11:43:08.643  1914  1940 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.liquidos.controlcenter flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-12 11:43:08.643  1914  1940 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.liquidos.controlcenter flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-12 11:43:08.659  1914  1940 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.liquidos.controlcenter flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
+12-12 11:43:08.659  1914  1940 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.liquidos.controlcenter flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-12 11:43:08.659  1914  1940 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.liquidos.controlcenter flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-12 11:43:08.681  1914  1940 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.liquidos.controlcenter flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-12 11:43:08.723  4453  4453 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-12 11:43:08.729  4453  4453 I AndroidRuntime: Using default boot image
+12-12 11:43:08.729  4453  4453 I AndroidRuntime: Leaving lock profiling enabled
+12-12 11:43:08.766  4453  4453 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-12 11:43:08.769  4453  4453 D AndroidRuntime: Shutting down VM
+12-12 11:43:22.229  4474  4474 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-12 11:43:22.230  4474  4474 I AndroidRuntime: Using default boot image
+12-12 11:43:22.230  4474  4474 I AndroidRuntime: Leaving lock profiling enabled
+12-12 11:43:22.274  4474  4474 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-12 11:43:22.640  4474  4474 D AndroidRuntime: Shutting down VM
+12-12 11:43:30.084  4490  4490 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-12 11:43:30.085  4490  4490 I AndroidRuntime: Using default boot image
+12-12 11:43:30.085  4490  4490 I AndroidRuntime: Leaving lock profiling enabled
+12-12 11:43:30.123  4490  4490 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-12 11:43:30.125  4490  4490 D AndroidRuntime: Shutting down VM

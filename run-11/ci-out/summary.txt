@@ -1,0 +1,21 @@
+API level: 29
+Device: Android SDK built for x86_64
+Performing Streamed Install
+Success
+HOME resolves to: com.android.launcher3/.Launcher
+Screen: 1080x2280
+focus after HOME:   mCurrentFocus=Window{30f6404 u0 com.android.launcher3/com.android.launcher3.Launcher}
+rotation tile: accelerometer_rotation 0 -> 0
+DND tile: zen_mode 0 -> 0
+wifi tile opened:     mResumedActivity: ActivityRecord{cfb50b0 u0 com.android.quicksearchbox/.SearchActivity t8}
+airplane tile opened:     mResumedActivity: ActivityRecord{76014b4 u0 com.android.launcher3/.Launcher t5}
+brightness before=102 after-slider-drag=102
+Performing Streamed Install
+Success
+release focus:   mCurrentFocus=Window{30f6404 u0 com.android.launcher3/com.android.launcher3.Launcher}
+release crash lines: 0
+--- crash buffer lines: 0
+--- resumed:
+    mResumedActivity: ActivityRecord{76014b4 u0 com.android.launcher3/.Launcher t5}
+--- meminfo:
+--- gfxinfo:
