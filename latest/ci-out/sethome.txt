@@ -1,1 +1,26 @@
-Success
+Error: Failed to set default home.
+Error: see logcat for details.
+java.util.concurrent.ExecutionException: java.lang.RuntimeException: Failed
+	at java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:361)
+	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:1943)
+	at com.android.server.role.RoleManagerShellCommand$CallbackFuture.waitForResult(RoleManagerShellCommand.java:57)
+	at com.android.server.role.RoleManagerShellCommand.runAddRoleHolder(RoleManagerShellCommand.java:117)
+	at com.android.server.role.RoleManagerShellCommand.onCommand(RoleManagerShellCommand.java:77)
+	at android.os.ShellCommand.exec(ShellCommand.java:104)
+	at com.android.server.role.RoleManagerService$Stub.onShellCommand(RoleManagerService.java:634)
+	at android.os.Binder.shellCommand(Binder.java:881)
+	at android.os.Binder.onTransact(Binder.java:765)
+	at android.app.role.IRoleManager$Stub.onTransact(IRoleManager.java:373)
+	at android.os.Binder.execTransactInternal(Binder.java:1021)
+	at android.os.Binder.execTransact(Binder.java:994)
+Caused by: java.lang.RuntimeException: Failed
+	at com.android.server.role.RoleManagerShellCommand$CallbackFuture.lambda$createCallback$0$RoleManagerShellCommand$CallbackFuture(RoleManagerShellCommand.java:50)
+	at com.android.server.role.-$$Lambda$RoleManagerShellCommand$CallbackFuture$ya02agfKUbaiv_zXc0xWEop421Q.onResult(Unknown Source:2)
+	at android.os.RemoteCallback.sendResult(RemoteCallback.java:75)
+	at android.app.role.RoleControllerManager$OnAddRoleHolderRequest.lambda$new$0$RoleControllerManager$OnAddRoleHolderRequest(RoleControllerManager.java:317)
+	at android.app.role.-$$Lambda$RoleControllerManager$OnAddRoleHolderRequest$JT1k7eyE31b1Ili2aD3HPTU4d_Y.onResult(Unknown Source:2)
+	at android.os.RemoteCallback.sendResult(RemoteCallback.java:75)
+	at android.os.RemoteCallback$1.sendResult(RemoteCallback.java:52)
+	at android.os.IRemoteCallback$Stub.onTransact(IRemoteCallback.java:87)
+	... 2 more
+

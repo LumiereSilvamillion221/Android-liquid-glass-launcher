@@ -1,1 +1,1 @@
-    mResumedActivity: ActivityRecord{c9f309a u0 com.liquidos.launcher/.LauncherActivity t6}
+    mResumedActivity: ActivityRecord{354d8f2 u0 com.android.launcher3/.Launcher t5}
