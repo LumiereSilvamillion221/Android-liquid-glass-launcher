@@ -1,11 +1,11 @@
 package com.liquidos.launcher
 
 import android.app.Application
-import com.liquidos.launcher.core.Prefs
-import com.liquidos.launcher.core.Themes
+import com.liquidos.core.Prefs
+import com.liquidos.core.Themes
 import com.liquidos.launcher.data.Apps
 import com.liquidos.launcher.data.HomeModel
-import com.liquidos.launcher.system.Torch
+import com.liquidos.system.Torch
 
 class LiquidApp : Application() {
     override fun onCreate() {

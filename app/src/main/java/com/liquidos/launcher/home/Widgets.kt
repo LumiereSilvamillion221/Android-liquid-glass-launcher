@@ -10,9 +10,9 @@ import android.view.Gravity
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import com.liquidos.launcher.core.*
-import com.liquidos.launcher.glass.*
-import com.liquidos.launcher.system.Sys
+import com.liquidos.core.*
+import com.liquidos.glass.*
+import com.liquidos.system.Sys
 import com.liquidos.launcher.weather.Weather
 import com.liquidos.launcher.weather.WeatherData
 import java.text.SimpleDateFormat

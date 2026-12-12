@@ -4,8 +4,8 @@ import android.content.Context
 import android.graphics.*
 import android.view.View
 import android.view.ViewGroup
-import com.liquidos.launcher.core.*
-import com.liquidos.launcher.glass.*
+import com.liquidos.core.*
+import com.liquidos.glass.*
 import kotlin.math.abs
 import kotlin.math.min
 import kotlin.math.roundToInt

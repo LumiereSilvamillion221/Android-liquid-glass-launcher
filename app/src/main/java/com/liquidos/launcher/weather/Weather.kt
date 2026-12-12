@@ -4,8 +4,8 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.location.LocationManager
-import com.liquidos.launcher.core.Bg
-import com.liquidos.launcher.core.Prefs
+import com.liquidos.core.Bg
+import com.liquidos.core.Prefs
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL

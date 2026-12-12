@@ -19,9 +19,9 @@ import android.widget.BaseAdapter
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.GridView
-import com.liquidos.launcher.core.*
+import com.liquidos.core.*
 import com.liquidos.launcher.data.*
-import com.liquidos.launcher.glass.*
+import com.liquidos.glass.*
 import com.liquidos.launcher.home.AppIconView
 import com.liquidos.launcher.notifications.NotificationStore
 import kotlin.math.abs

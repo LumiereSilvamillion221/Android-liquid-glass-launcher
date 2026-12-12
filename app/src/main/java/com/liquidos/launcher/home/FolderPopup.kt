@@ -10,9 +10,9 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.FrameLayout
-import com.liquidos.launcher.core.*
+import com.liquidos.core.*
 import com.liquidos.launcher.data.*
-import com.liquidos.launcher.glass.*
+import com.liquidos.glass.*
 
 /** Opened-folder card: scales out of the folder icon, editable name, launchable icons. */
 class FolderPopup(private val act: GlassActivity, host: AppIconView.Host, private val onChanged: () -> Unit) : FrameLayout(act) {

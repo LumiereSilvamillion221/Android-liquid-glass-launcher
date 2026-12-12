@@ -1,0 +1,7 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="cc" android:enabled="true" android:icon="@drawable/ic_tile"
+        android:shortcutShortLabel="@string/shortcut_cc" android:shortcutLongLabel="@string/shortcut_cc">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.liquidos.controlcenter"
+            android:targetClass="com.liquidos.controlcenter.ControlCenterActivity" />
+    </shortcut>
+</shortcuts>

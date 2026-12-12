@@ -5,7 +5,7 @@ import android.graphics.RectF
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.OvershootInterpolator
-import com.liquidos.launcher.core.*
+import com.liquidos.core.*
 import com.liquidos.launcher.data.Entry
 import kotlin.math.abs
 import kotlin.math.min

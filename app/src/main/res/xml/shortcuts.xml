@@ -8,7 +8,7 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:targetPackage="com.liquidos.launcher"
-            android:targetClass="com.liquidos.launcher.controlcenter.ControlCenterActivity" />
+            android:targetClass="com.liquidos.controlcenter.ControlCenterActivity" />
     </shortcut>
     <shortcut
         android:shortcutId="liquid_settings"

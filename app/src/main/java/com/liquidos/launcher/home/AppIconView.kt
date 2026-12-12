@@ -8,7 +8,7 @@ import android.view.View
 import android.view.ViewConfiguration
 import android.view.HapticFeedbackConstants
 import android.view.animation.OvershootInterpolator
-import com.liquidos.launcher.core.*
+import com.liquidos.core.*
 import com.liquidos.launcher.data.*
 import kotlin.math.hypot
 

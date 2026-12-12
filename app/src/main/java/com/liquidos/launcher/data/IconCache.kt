@@ -4,8 +4,8 @@ import android.graphics.*
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.Drawable
 import android.util.LruCache
-import com.liquidos.launcher.core.Bg
-import com.liquidos.launcher.core.Prefs
+import com.liquidos.core.Bg
+import com.liquidos.core.Prefs
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.max

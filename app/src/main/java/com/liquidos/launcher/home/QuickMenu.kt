@@ -9,8 +9,8 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import com.liquidos.launcher.core.*
-import com.liquidos.launcher.glass.*
+import com.liquidos.core.*
+import com.liquidos.glass.*
 
 class MenuItem(val label: String, val glyph: Glyph? = null, val icon: Drawable? = null, val danger: Boolean = false, val action: () -> Unit)
 

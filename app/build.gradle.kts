@@ -49,4 +49,7 @@ android {
     }
 }
 
+dependencies {
+    implementation(project(":controlcenter"))   // brings :glass transitively
+}
 // Deliberately no third-party or AndroidX dependencies: the whole UI is framework Views + Canvas.

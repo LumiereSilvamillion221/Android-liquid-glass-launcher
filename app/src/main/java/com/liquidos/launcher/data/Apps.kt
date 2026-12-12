@@ -13,7 +13,7 @@ import android.os.Looper
 import android.os.Process
 import android.os.UserHandle
 import android.view.View
-import com.liquidos.launcher.core.Bg
+import com.liquidos.core.Bg
 import java.text.Collator
 import java.util.concurrent.CopyOnWriteArrayList
 

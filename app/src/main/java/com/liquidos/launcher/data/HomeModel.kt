@@ -6,8 +6,8 @@ import android.content.Intent
 import android.provider.AlarmClock
 import android.provider.MediaStore
 import android.provider.Settings
-import com.liquidos.launcher.core.Bg
-import com.liquidos.launcher.core.Prefs
+import com.liquidos.core.Bg
+import com.liquidos.core.Prefs
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.UUID

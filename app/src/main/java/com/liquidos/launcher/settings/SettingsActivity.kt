@@ -17,14 +17,14 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
-import com.liquidos.launcher.controlcenter.ControlCenterActivity
-import com.liquidos.launcher.controlcenter.GlassSlider
-import com.liquidos.launcher.controlcenter.GlassSwitch
-import com.liquidos.launcher.controlcenter.Segmented
-import com.liquidos.launcher.core.*
-import com.liquidos.launcher.glass.*
+import com.liquidos.controlcenter.ControlCenterActivity
+import com.liquidos.glass.GlassSlider
+import com.liquidos.glass.GlassSwitch
+import com.liquidos.glass.Segmented
+import com.liquidos.core.*
+import com.liquidos.glass.*
 import com.liquidos.launcher.notifications.NotificationStore
-import com.liquidos.launcher.system.Sys
+import com.liquidos.system.Sys
 import com.liquidos.launcher.weather.Weather
 
 /** Liquid OS settings: look, wallpaper, icons & dock, motion & gestures, Control Center layout, permissions. All values persist via Prefs. */

@@ -3,8 +3,8 @@ package com.liquidos.launcher
 import android.content.Intent
 import android.content.res.Configuration
 import android.widget.FrameLayout
-import com.liquidos.launcher.core.GlassActivity
-import com.liquidos.launcher.core.Themes
+import com.liquidos.core.GlassActivity
+import com.liquidos.core.Themes
 import com.liquidos.launcher.home.HomeView
 
 /** The home screen. Registered for CATEGORY_HOME so it can be chosen as the default launcher. */

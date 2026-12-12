@@ -42,15 +42,6 @@
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
 
-        <activity
-            android:name=".controlcenter.ControlCenterActivity"
-            android:exported="true"
-            android:excludeFromRecents="true"
-            android:launchMode="singleTask"
-            android:taskAffinity=""
-            android:theme="@style/Theme.Liquid.Overlay"
-            android:label="@string/cc_name"
-            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|density" />
 
         <activity
             android:name=".settings.SettingsActivity"
@@ -73,15 +64,5 @@
             </intent-filter>
         </service>
 
-        <service
-            android:name=".controlcenter.LiquidTileService"
-            android:exported="true"
-            android:icon="@drawable/ic_tile"
-            android:label="@string/cc_name"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE" />
-            </intent-filter>
-        </service>
     </application>
 </manifest>

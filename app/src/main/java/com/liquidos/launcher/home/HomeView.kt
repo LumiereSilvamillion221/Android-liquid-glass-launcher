@@ -23,12 +23,12 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import com.liquidos.launcher.LauncherActivity
-import com.liquidos.launcher.controlcenter.ControlCenterOverlay
-import com.liquidos.launcher.controlcenter.ControlCenterView
-import com.liquidos.launcher.core.*
+import com.liquidos.controlcenter.ControlCenterOverlay
+import com.liquidos.controlcenter.ControlCenterView
+import com.liquidos.core.*
 import com.liquidos.launcher.data.*
 import com.liquidos.launcher.drawer.DrawerView
-import com.liquidos.launcher.glass.*
+import com.liquidos.glass.*
 import com.liquidos.launcher.notifications.NotificationPanelView
 import com.liquidos.launcher.notifications.NotificationStore
 import com.liquidos.launcher.settings.SettingsActivity
