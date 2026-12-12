@@ -106,7 +106,7 @@ class GlassPainter(private val v: View) {
         c.drawRoundRect(rf, r, r, p)                                                                                   // frosted grain
         p.style = Paint.Style.STROKE
         // inner shadow as three stacked strokes -> smooth falloff (a single wide stroke reads as a hard bevel)
-        for ((wd, al) in listOf(9f to 0.07f, 5.5f to 0.10f, 2.5f to 0.12f)) {
+        for ((wd, al) in listOf(14f to 0.025f, 11f to 0.035f, 8f to 0.05f, 5f to 0.07f, 2.4f to 0.10f)) {
             val sw = wd.dp; p.strokeWidth = sw; p.alpha = 255
             p.shader = LinearGradient(0f, hf * 0.45f, 0f, hf, intArrayOf(0, Color.BLACK.withAlpha(al)), null, Shader.TileMode.CLAMP)
             c.drawRoundRect(sw / 2, sw / 2, wf - sw / 2, hf - sw / 2, r - sw / 2, r - sw / 2, p)
@@ -135,7 +135,7 @@ class GlassPainter(private val v: View) {
         prismP.shader = LinearGradient(x0, y0, x1, y1, intArrayOf(0x6638D4FF, 0x00000000, 0x66FF5CC8), floatArrayOf(0f, 0.5f, 1f), Shader.TileMode.CLAMP)
     }
 
-    private val glowSteps = listOf(9f to 55, 5.5f to 95, 2.2f to 150)
+    private val glowSteps = listOf(15f to 16, 12f to 24, 9f to 36, 6f to 56, 2.4f to 100)
 
     // ------------------------------------------------------------------ draw
     fun draw(c: Canvas) {
@@ -207,6 +207,7 @@ class GlassPainter(private val v: View) {
 
 open class GlassFrame(ctx: Context) : FrameLayout(ctx), HasGlass {
     override val glass = GlassPainter(this)
+    override fun hasOverlappingRendering(): Boolean = false
     init { setWillNotDraw(false); clipChildren = false; clipToPadding = false }
     override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) { super.onSizeChanged(w, h, ow, oh); glass.sizeChanged(w, h) }
     override fun onDraw(c: Canvas) { glass.draw(c); super.onDraw(c) }
@@ -216,6 +217,7 @@ open class GlassFrame(ctx: Context) : FrameLayout(ctx), HasGlass {
 
 open class GlassLinear(ctx: Context) : LinearLayout(ctx), HasGlass {
     override val glass = GlassPainter(this)
+    override fun hasOverlappingRendering(): Boolean = false
     init { setWillNotDraw(false); clipChildren = false; clipToPadding = false }
     override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) { super.onSizeChanged(w, h, ow, oh); glass.sizeChanged(w, h) }
     override fun onDraw(c: Canvas) { glass.draw(c); super.onDraw(c) }

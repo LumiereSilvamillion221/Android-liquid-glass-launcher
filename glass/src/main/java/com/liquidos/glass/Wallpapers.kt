@@ -55,10 +55,8 @@ object Wallpapers {
         for (i in 0 until 10) {
             val cx = rnd.nextFloat() * b.width; val cy = rnd.nextFloat() * b.height; val r = (0.05f + rnd.nextFloat() * 0.17f) * m
             paint.style = Paint.Style.FILL
-            paint.shader = RadialGradient(cx, cy, r, intArrayOf(0x38FFFFFF, 0x14FFFFFF, 0x00FFFFFF), floatArrayOf(0f, 0.72f, 1f), Shader.TileMode.CLAMP)
+            paint.shader = RadialGradient(cx, cy, r, intArrayOf(0x30FFFFFF, 0x12FFFFFF, 0x00FFFFFF), floatArrayOf(0f, 0.6f, 1f), Shader.TileMode.CLAMP)
             cv.drawCircle(cx, cy, r, paint)
-            paint.shader = null; paint.style = Paint.Style.STROKE; paint.strokeWidth = max(1f, r * 0.018f); paint.color = 0x22FFFFFF
-            cv.drawCircle(cx, cy, r * 0.97f, paint)
         }
         paint.style = Paint.Style.FILL
         paint.shader = BitmapShader(Noise.tile, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT); paint.alpha = 34

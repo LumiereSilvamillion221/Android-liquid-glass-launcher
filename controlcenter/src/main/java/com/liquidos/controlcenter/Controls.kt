@@ -17,6 +17,7 @@ enum class Support { DIRECT, SETTINGS, PERMISSION }
 /** Square or round glass control. Badge (top-right): arrow = opens Android Settings, lock = needs a permission first. Turning on blooms the accent from the fingertip. */
 class ControlTile(ctx: Context, val glyph: Glyph, val title: String, val support: Support, val round: Boolean = false) : View(ctx), HasGlass {
     override val glass = GlassPainter(this).apply { elevation = 0.55f }
+    override fun hasOverlappingRendering(): Boolean = false
     var active = false
         set(v) {
             if (field == v) return

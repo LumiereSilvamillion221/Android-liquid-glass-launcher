@@ -11,6 +11,7 @@ import kotlin.math.max
 /** Tall (or wide) glass slider. The fill has a liquid meniscus that bulges while you drag and wobbles back, and the body stretches elastically past its ends. */
 class GlassSlider(ctx: Context, var glyph: Glyph, private val vertical: Boolean) : View(ctx), HasGlass {
     override val glass = GlassPainter(this).apply { elevation = 0.45f }
+    override fun hasOverlappingRendering(): Boolean = false
     var value = 0.5f
         set(v) { field = v.coerceIn(0f, 1f); invalidate() }
     var locked = false
