@@ -48,6 +48,8 @@ object Prefs {
     var wallpaperPreset: Int get() = getI("wp_preset", 0); set(v) = setI("wp_preset", v)
     var wallpaperStamp: Long get() = getL("wp_stamp", 0L); set(v) = setL("wp_stamp", v)
     var parallax: Boolean get() = getB("parallax", true); set(v) = setB("parallax", v)
+    /** Highlights + parallax react to device tilt (accelerometer is read only while a Liquid screen is visible). */
+    var motionLighting: Boolean get() = getB("motion_lighting", true); set(v) = setB("motion_lighting", v)
 
     // --- Motion / gestures ---
     /** 0 = off, 1 = reduced, 2 = full */

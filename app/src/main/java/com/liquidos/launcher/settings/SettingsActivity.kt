@@ -173,6 +173,7 @@ class SettingsActivity : GlassActivity() {
 
         c = section("Motion & gestures")
         chips(c, "Animations", listOf("Off", "Reduced", "Full"), { Prefs.animLevel }, { Prefs.animLevel = it })
+        toggle(c, "Motion lighting", "Highlights and layer parallax follow how you tilt the phone", { Prefs.motionLighting }, { Prefs.motionLighting = it; if (it) Light.start(this) else Light.stop() })
         slider(c, "Gesture sensitivity", Glyph.ROTATION, { Prefs.gestureSensitivity }, { Prefs.gestureSensitivity = it }, true) { "$it%" }
         c.addView(text("Swipe up: app drawer · swipe down (top right): Control Center · swipe down (top left): notifications · swipe down (elsewhere): search", 12f, t.textDim).apply { setPadding(18.dpi, 4.dpi, 18.dpi, 8.dpi) })
 

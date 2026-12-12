@@ -1,6 +1,6 @@
 package com.liquidos.controlcenter
 
-import android.animation.ValueAnimator
+import kotlin.math.max
 import android.content.Context
 import android.graphics.Typeface
 import android.view.Gravity
@@ -21,7 +21,7 @@ class PanelCard(ctx: Context, glyph: Glyph, title: String, private val summary: 
     private val t = Themes.current
 
     init {
-        orientation = VERTICAL; glass.radius = 26.dp; glass.shadow = false
+        orientation = VERTICAL; glass.radius = 26.dp; glass.elevation = 0.8f
         val header = LinearLayout(ctx); header.orientation = HORIZONTAL; header.gravity = Gravity.CENTER_VERTICAL
         header.setPadding(18.dpi, 0, 16.dpi, 0)
         header.addView(GlyphView(ctx, glyph, 24f, t.text), LayoutParams(24.dpi, 24.dpi).apply { rightMargin = 14.dpi })
@@ -37,23 +37,21 @@ class PanelCard(ctx: Context, glyph: Glyph, title: String, private val summary: 
         addView(body, LayoutParams(-1, -2))
     }
 
+    private val hSpring = Spring(0f, 0.6f).apply { stiffness = 230f; damping = 19f }
+    private val chevSpring = Spring(0f, 0.2f).apply { stiffness = 260f; damping = 16f }
+    private var fullH = 0
+
     fun toggle() {
         expanded = !expanded
-        chev.animate().rotation(if (expanded) 90f else 0f).setDuration(animMs(220)).start()
         body.measure(MeasureSpec.makeMeasureSpec(if (width > 0) width else resources.displayMetrics.widthPixels - 36.dpi, MeasureSpec.EXACTLY), MeasureSpec.UNSPECIFIED)
-        val full = body.measuredHeight
-        val from = if (expanded) 0 else body.height; val to = if (expanded) full else 0
+        fullH = body.measuredHeight
         if (expanded) { body.visibility = VISIBLE; refresh() }
         val lp = body.layoutParams
-        if (animMs(240) == 0L) { lp.height = if (expanded) -2 else 0; body.layoutParams = lp; if (!expanded) body.visibility = GONE; return }
-        ValueAnimator.ofInt(from, to).apply {
-            duration = animMs(300); interpolator = DecelerateInterpolator(1.6f)
-            addUpdateListener { lp.height = it.animatedValue as Int; body.layoutParams = lp; Backdrop.moved() }
-            addListener(object : android.animation.AnimatorListenerAdapter() {
-                override fun onAnimationEnd(a: android.animation.Animator) { if (expanded) { lp.height = -2; body.layoutParams = lp } else body.visibility = GONE }
-            })
-            start()
-        }
+        hSpring.snap(if (body.visibility == VISIBLE) max(0, body.height).toFloat() else 0f)
+        hSpring.onUpdate = { v -> lp.height = max(0, v.toInt()); body.layoutParams = lp; body.alpha = (v / max(1, fullH)).coerceIn(0f, 1f); Backdrop.moved() }
+        hSpring.onEnd = { if (expanded) { lp.height = -2; body.layoutParams = lp; body.alpha = 1f } else body.visibility = GONE }
+        chevSpring.onUpdate = { chev.rotation = it }
+        chevSpring.animateTo(if (expanded) 90f else 0f); hSpring.animateTo(if (expanded) fullH.toFloat() else 0f)
     }
 
     fun refresh() { sum.text = summary(); if (expanded || body.visibility == VISIBLE) refreshers.forEach { it() } }

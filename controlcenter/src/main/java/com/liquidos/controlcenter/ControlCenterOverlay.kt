@@ -10,8 +10,10 @@ import com.liquidos.glass.FrostView
 import android.widget.FrameLayout
 
 /** Pull-down Control Center layer (used inside the launcher and by the standalone activity). */
-class ControlCenterOverlay(act: GlassActivity, private val host: ControlCenterView.Host, blurBackground: Boolean = true) : PullOverlay(act) {
-    private val frost = FrostView(act, 1f, blurBackground)
+class ControlCenterOverlay(act: GlassActivity, private val host: ControlCenterView.Host, live: Boolean = true) : PullOverlay(act) {
+    private val liveFlag = live
+    override val usesLive: Boolean get() = liveFlag
+    private val frost = FrostView(act, 1f, true)
     val cc = ControlCenterView(act, host)
 
     init {
@@ -23,11 +25,9 @@ class ControlCenterOverlay(act: GlassActivity, private val host: ControlCenterVi
     fun setInsets(top: Int, bottom: Int) = cc.setInsets(top, bottom)
 
     override fun applyProgress(p: Float) {
-        frost.alpha = p
-        cc.alpha = (p * 1.2f).coerceIn(0f, 1f)
-        cc.translationY = -(1f - p) * height * 0.16f
-        cc.pivotX = width / 2f; cc.pivotY = 0f
-        val s = 0.93f + 0.07f * p; cc.scaleX = s; cc.scaleY = s
+        frost.alpha = p; frost.blend = p
+        cc.setEmerge(p)
+        cc.translationY = -(1f - p) * height * 0.035f
     }
     override fun onWillShow() { cc.onVisible(true) }
     override fun onHidden() { cc.onVisible(false) }

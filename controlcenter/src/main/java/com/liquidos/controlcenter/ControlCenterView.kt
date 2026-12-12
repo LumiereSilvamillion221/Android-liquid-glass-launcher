@@ -37,6 +37,8 @@ class ControlCenterView(private val act: GlassActivity, private val host: Host) 
     private var builtVersion = -1
     private var lastBrightWrite = 0L
     private var battery: BatteryCard? = null
+    private val emerge = ArrayList<View>()
+    private var lastEmerge = 1f
     private val timeouts = intArrayOf(15000, 30000, 60000, 120000, 300000, 600000)   // must stay above init{} (build() runs there)
 
     init {
@@ -47,6 +49,17 @@ class ControlCenterView(private val act: GlassActivity, private val host: Host) 
         addView(sv, LayoutParams(-1, -1))
         Torch.init(act)
         build()
+    }
+
+    private fun back(t: Float): Float { val c1 = 1.70158f; val c3 = c1 + 1f; val u = t - 1f; return 1f + c3 * u * u * u + c1 * u * u }
+
+    /** Tiles rise out of the glass one after another (p = overlay progress 0..1) with a slight overshoot. */
+    fun setEmerge(p: Float) {
+        lastEmerge = p
+        for ((i, v) in emerge.withIndex()) {
+            val q = ((p - i * 0.02f) / 0.64f).coerceIn(0f, 1f); val e = back(q)
+            v.translationY = (1f - e) * (30 + i * 2).dp; val s = 0.84f + 0.16f * e; v.scaleX = s; v.scaleY = s; v.alpha = (q * 1.7f).coerceIn(0f, 1f)
+        }
     }
 
     fun setInsets(top: Int, bottom: Int) { col.setPadding(18.dpi, top + 14.dpi, 18.dpi, bottom + 30.dpi) }
@@ -101,7 +114,7 @@ class ControlCenterView(private val act: GlassActivity, private val host: Host) 
         val grid = CCGrid(act, 4, 12.dp)
 
         // connectivity cluster (2x2)
-        val cluster = GlassFrame(act); cluster.glass.radius = 30.dp; cluster.glass.shadow = false
+        val cluster = GlassFrame(act); cluster.glass.radius = 30.dp; cluster.glass.elevation = 0.8f
         val inner = CCGrid(act, 2, 0f); inner.setPadding(8.dpi, 8.dpi, 8.dpi, 8.dpi)
         inner.add(tile(Glyph.AIRPLANE, "Airplane", Support.SETTINGS, true, { Sys.airplaneOn(act) }, null,
             { go(Intent(Settings.ACTION_WIRELESS_SETTINGS)) }) { go(Intent(Settings.ACTION_AIRPLANE_MODE_SETTINGS), Intent(Settings.ACTION_WIRELESS_SETTINGS)) }, 0, 0)
@@ -149,7 +162,8 @@ class ControlCenterView(private val act: GlassActivity, private val host: Host) 
         grid.add(tile(Glyph.SAVER, "Battery saver", Support.SETTINGS, false, { Sys.powerSave(act) }) { go(Intent(Settings.ACTION_BATTERY_SAVER_SETTINGS)) }, 3, 3)
 
         col.addView(grid, LinearLayout.LayoutParams(-1, -2))
-        col.addView(Legend(act), LinearLayout.LayoutParams(-1, -2).apply { topMargin = 2.dpi })
+        val legendView = Legend(act)
+        col.addView(legendView, LinearLayout.LayoutParams(-1, -2).apply { topMargin = 2.dpi })
 
         // ---- panels
         val hidden = Prefs.ccHidden
@@ -159,6 +173,11 @@ class ControlCenterView(private val act: GlassActivity, private val host: Host) 
             panels[id] = p
             col.addView(p, LinearLayout.LayoutParams(-1, -2).apply { topMargin = 12.dpi })
         }
+        emerge.clear()
+        for (i in 0 until grid.childCount) emerge.add(grid.getChildAt(i))
+        emerge.add(legendView)
+        emerge.addAll(panels.values)
+        setEmerge(lastEmerge)
     }
 
     private fun toggleBluetooth() {

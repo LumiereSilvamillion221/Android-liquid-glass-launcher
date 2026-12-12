@@ -58,6 +58,9 @@ abstract class GlassActivity : Activity() {
     override fun onResume() {
         super.onResume()
         Themes.refresh(this); applySystemUi()
+        com.liquidos.glass.Light.start(this)
         Backdrop.moved()
     }
+
+    override fun onPause() { com.liquidos.glass.Light.stop(); super.onPause() }
 }

@@ -15,7 +15,7 @@ class ControlCenterActivity : GlassActivity(), ControlCenterView.Host {
     override fun buildContent(root: FrameLayout) {
         val dm = DisplayMetrics(); windowManager.defaultDisplay.getRealMetrics(dm)
         Backdrop.ensure(this, dm.widthPixels, dm.heightPixels)
-        overlay = ControlCenterOverlay(this, this, blurBackground = false)
+        overlay = ControlCenterOverlay(this, this, live = false)
         root.addView(overlay, FrameLayout.LayoutParams(-1, -1))
         overlay.setInsets(insets.top, insets.bottom)
         // debug hook for visual testing: `--ef hold 0.5` freezes the Control Center at 50% of its opening transition

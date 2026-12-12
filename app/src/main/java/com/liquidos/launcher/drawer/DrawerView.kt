@@ -39,6 +39,8 @@ class DrawerView(private val act: GlassActivity, private val host: AppIconView.H
     private var shown: List<AppInfo> = emptyList()
     private val entries = HashMap<String, Entry>()
     var wantsKeyboard = false
+    override val usesLive: Boolean get() = true
+    private var lastP = 1f
     var slideSign = 1f
     var onRequestClose: (() -> Unit)? = null
     private var topInset = 0
@@ -57,6 +59,7 @@ class DrawerView(private val act: GlassActivity, private val host: AppIconView.H
             v.labelColor = Themes.current.text
             v.badge = NotificationStore.countFor(a.component.packageName)
             v.bind(entries.getOrPut(a.key) { Entry(a.key, false) }, iconPx, true)
+            stagger(v, p, lastP)
             return v
         }
     }
@@ -119,11 +122,19 @@ class DrawerView(private val act: GlassActivity, private val host: AppIconView.H
 
     fun refreshBadges() { adapter.notifyDataSetChanged() }
 
+    private fun back(t: Float): Float { val c1 = 1.70158f; val c3 = c1 + 1f; val u = t - 1f; return 1f + c3 * u * u * u + c1 * u * u }
+    /** Icons rise in row by row with a springy overshoot. */
+    private fun stagger(v: View, idx: Int, p: Float) {
+        val cols = max(1, grid.numColumns)
+        val q = ((p - ((idx / cols) * 0.05f + (idx % cols) * 0.012f)) / 0.55f).coerceIn(0f, 1f); val e = back(q)
+        v.translationY = (1f - e) * 46.dp * slideSign; val s = 0.78f + 0.22f * e; v.scaleX = s; v.scaleY = s; v.alpha = (q * 1.6f).coerceIn(0f, 1f)
+    }
+
     override fun applyProgress(p: Float) {
-        frost.alpha = p
-        body.alpha = (p * 1.25f).coerceIn(0f, 1f)
-        body.translationY = (1f - p) * slideSign * height * 0.10f
-        val s = 0.95f + 0.05f * p; body.scaleX = s; body.scaleY = s
+        lastP = p
+        frost.alpha = p; frost.blend = p
+        searchBox.alpha = (p * 1.4f).coerceIn(0f, 1f); searchBox.translationY = (1f - p) * -22.dp * slideSign
+        for (i in 0 until grid.childCount) stagger(grid.getChildAt(i), grid.firstVisiblePosition + i, p)
     }
     override fun onWillShow() { layoutGrid(); edit.setText(""); grid.setSelection(0); }
     override fun onShown() {

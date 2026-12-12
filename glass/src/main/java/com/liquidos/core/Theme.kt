@@ -7,12 +7,18 @@ import android.content.res.Configuration
 class GlassTheme(val dark: Boolean, val transparency: Int, val accent: Int) {
     val text: Int = if (dark) 0xFFFFFFFF.toInt() else 0xFF0D1626.toInt()
     val textDim: Int = text.withAlpha(0.62f)
-    val tintColor: Int = if (dark) 0xFF0A1020.toInt() else 0xFFFFFFFF.toInt()
-    /** Strength of the tint laid over the blurred backdrop. */
-    fun tintAlpha(transparency: Int = this.transparency): Float {
+    /** Cool-white material tint (glass LIFTS what is behind it instead of burying it in dark navy). */
+    val tintColor: Int = if (dark) 0xFFDCE6FF.toInt() else 0xFFFFFFFF.toInt()
+    fun fillAlpha(transparency: Int = this.transparency): Float {
         val t = transparency / 100f
-        return if (dark) lerp(0.62f, 0.06f, t) else lerp(0.70f, 0.14f, t)
+        return if (dark) lerp(0.30f, 0.07f, t) else lerp(0.64f, 0.22f, t)
     }
+    /** Darkening toward the bottom edge: gives the slab thickness. */
+    fun shadeAlpha(transparency: Int = this.transparency): Float {
+        val t = transparency / 100f
+        return if (dark) lerp(0.28f, 0.09f, t) else lerp(0.09f, 0.02f, t)
+    }
+    val sheenScale: Float = if (dark) 1f else 1.5f
     val sheenAlpha: Float = if (dark) 0.30f else 0.60f
     val rimAlpha: Float = if (dark) 0.85f else 0.95f
     val shadowAlpha: Float = if (dark) 0.40f else 0.20f

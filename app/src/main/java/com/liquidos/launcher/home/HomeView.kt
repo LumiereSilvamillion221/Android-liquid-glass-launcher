@@ -99,12 +99,12 @@ class HomeView(private val act: LauncherActivity) : FrameLayout(act), AppIconVie
         content.addView(pager); content.addView(dockFrame); content.addView(dots); content.addView(pill)
         pager.addView(today)
         pager.onPos = { p -> dots.pos = p; dots.invalidate() }
-        dockFrame.glass.refraction = true
+        dockFrame.glass.refraction = true; dockFrame.glass.elevation = 2f
         dockFrame.addView(dockGrid, LayoutParams(-1, -1))
         pillText.textSize = 12.5f; pillText.typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
         pill.glass.radius = 15.dp; pill.glass.shadow = false; pill.glass.transparencyOverride = 55
         pill.addView(pillText, LayoutParams(-2, -2).apply { setMargins(12.dpi, 6.dpi, 12.dpi, 6.dpi) })
-        pill.setOnClickListener { notif.open() }; pill.visibility = GONE
+        pill.setOnClickListener { prepareLive(); notif.open() }; pill.visibility = GONE
         addView(content, LayoutParams(-1, -1))
         addView(drawer, LayoutParams(-1, -1)); addView(cc, LayoutParams(-1, -1)); addView(notif, LayoutParams(-1, -1))
         menuLayer.visibility = GONE; addView(menuLayer, LayoutParams(-1, -1))
@@ -119,10 +119,16 @@ class HomeView(private val act: LauncherActivity) : FrameLayout(act), AppIconVie
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         Apps.addListener(appsListener); NotificationStore.addListener(notifListener)
+        Light.onChange = { applyTilt() }
         if (Apps.list.isNotEmpty()) appsListener()
         updatePill()
     }
-    override fun onDetachedFromWindow() { Apps.removeListener(appsListener); NotificationStore.removeListener(notifListener); super.onDetachedFromWindow() }
+    /** Layered parallax: wallpaper (far) drifts the most, dock next, icons least - a depth cue between the layers. */
+    private fun applyTilt() { pager.translationX = Light.dx * 5.dp; dockFrame.translationX = Light.dx * 9.dp }
+
+    private fun prepareLive() { LiveBackdrop.capture(act) }
+
+    override fun onDetachedFromWindow() { Light.onChange = null; Apps.removeListener(appsListener); NotificationStore.removeListener(notifListener); super.onDetachedFromWindow() }
     override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) { super.onSizeChanged(w, h, ow, oh); post { applyGeometry() } }
 
     private fun toast(s: String) = Toast.makeText(act, s, Toast.LENGTH_SHORT).show()
@@ -217,7 +223,7 @@ class HomeView(private val act: LauncherActivity) : FrameLayout(act), AppIconVie
 
     private fun applyContentTransform() {
         val p = max(max(drawer.progress, cc.progress), notif.progress)
-        content.alpha = 1f - 0.95f * p
+        content.alpha = 1f - (if (Backdrop.liveBlur != null) 1f else 0.95f) * p
         val s = 1f - 0.08f * p; content.scaleX = s; content.scaleY = s
         content.visibility = if (p > 0.995f) INVISIBLE else VISIBLE
         Backdrop.moved()
@@ -273,10 +279,10 @@ class HomeView(private val act: LauncherActivity) : FrameLayout(act), AppIconVie
         }
         if (gmode <= 0) return
         when (gmode) {
-            2 -> { drawer.slideSign = 1f; drawer.wantsKeyboard = false; drawer.setApps(Apps.list); drawer.dragTo(0.002f) }
-            5 -> { drawer.slideSign = -1f; drawer.wantsKeyboard = true; drawer.setApps(Apps.list); drawer.dragTo(0.002f) }
-            3 -> cc.dragTo(0.002f)
-            4 -> notif.dragTo(0.002f)
+            2 -> { prepareLive(); drawer.slideSign = 1f; drawer.wantsKeyboard = false; drawer.setApps(Apps.list); drawer.dragTo(0.002f) }
+            5 -> { prepareLive(); drawer.slideSign = -1f; drawer.wantsKeyboard = true; drawer.setApps(Apps.list); drawer.dragTo(0.002f) }
+            3 -> { prepareLive(); cc.dragTo(0.002f) }
+            4 -> { prepareLive(); notif.dragTo(0.002f) }
         }
         lastRx = e.rawX
         parent?.requestDisallowInterceptTouchEvent(true)
@@ -329,7 +335,7 @@ class HomeView(private val act: LauncherActivity) : FrameLayout(act), AppIconVie
     }
 
     // ------------------------------------------------------------------ TodayHost
-    override fun openSearch() { drawer.slideSign = 1f; drawer.wantsKeyboard = true; drawer.setApps(Apps.list); drawer.open() }
+    override fun openSearch() { prepareLive(); drawer.slideSign = 1f; drawer.wantsKeyboard = true; drawer.setApps(Apps.list); drawer.open() }
     override fun requestLocation() { act.requestPermissions(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), 11) }
     fun onLocationResult() { today.weather.refresh(true) }
 
@@ -407,8 +413,8 @@ class HomeView(private val act: LauncherActivity) : FrameLayout(act), AppIconVie
     private fun showHomeMenu(x: Float, y: Float) {
         val items = listOf(
             MenuItem("Wallpaper & Style", Glyph.SUN) { act.startActivity(Intent(act, SettingsActivity::class.java)) },
-            MenuItem("Control Center", Glyph.GEAR) { cc.open() },
-            MenuItem("Notifications", Glyph.BELL) { notif.open() },
+            MenuItem("Control Center", Glyph.GEAR) { prepareLive(); cc.open() },
+            MenuItem("Notifications", Glyph.BELL) { prepareLive(); notif.open() },
             MenuItem("Liquid Settings", Glyph.INFO) { act.startActivity(Intent(act, SettingsActivity::class.java)) })
         showMenuRect(x.toInt() - width / 2 + width / 2, y.toInt() - 10.dpi, 1, 1, items)
     }

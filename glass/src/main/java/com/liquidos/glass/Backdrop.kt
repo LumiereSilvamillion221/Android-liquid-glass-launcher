@@ -22,6 +22,14 @@ object Backdrop {
     var viewH = 0
     var offsetX = 0f      // parallax translation (<= 0)
     var extra = 0f        // extra wallpaper width available for parallax
+    var tiltX = 0f        // tilt-driven parallax (px)
+    /** Blurred snapshot of the live screen behind an overlay (real content, not just the wallpaper). */
+    @Volatile var liveBlur: Bitmap? = null
+    @Volatile var liveLight: Bitmap? = null
+    var liveMix = 0f
+    fun effX(): Float = (offsetX + tiltX).coerceIn(-extra, 0f)
+    fun setLive(light: Bitmap?, heavy: Bitmap?) { liveLight = light; liveBlur = heavy; moved() }
+    fun releaseLive() { liveMix = 0f; liveLight = null; liveBlur = null }
     private var key = ""
     private val users = CopyOnWriteArrayList<View>()
     private var pending = false

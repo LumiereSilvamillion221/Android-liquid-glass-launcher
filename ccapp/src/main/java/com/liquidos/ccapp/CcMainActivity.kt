@@ -50,6 +50,12 @@ class CcMainActivity : GlassActivity() {
         box.addView(top); box.addView(s, LinearLayout.LayoutParams(-1, 40.dpi).apply { topMargin = 8.dpi }); c.addView(box)
     }
 
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == 41 && grantResults.isNotEmpty() && grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) { Prefs.wallpaperSource = 2; Prefs.wallpaperStamp = System.currentTimeMillis() }
+        if (::col.isInitialized) build()
+    }
+
     private fun build() {
         col.removeAllViews(); col.setPadding(18.dpi, insets.top + 18.dpi, 18.dpi, insets.bottom + 40.dpi)
         col.addView(text("Control Center", 36f, t.text, "sans-serif-light").apply { setPadding(8.dpi, 8.dpi, 0, 0) })
@@ -62,6 +68,10 @@ class CcMainActivity : GlassActivity() {
         slider(c, "Blur intensity", Glyph.SUN, { Prefs.blurIntensity }, { Prefs.blurIntensity = it }, false)
         val seg = Segmented(this, listOf("Auto", "Dark", "Light")); seg.selected = Prefs.theme; seg.onSelect = { i -> seg.selected = i; Prefs.theme = i }
         val b = LinearLayout(this); b.orientation = LinearLayout.VERTICAL; b.setPadding(18.dpi, 10.dpi, 18.dpi, 10.dpi); b.addView(text("Theme", 16f, t.text)); b.addView(seg, LinearLayout.LayoutParams(-1, 38.dpi).apply { topMargin = 8.dpi }); c.addView(b)
+        val dw = Prefs.wallpaperSource == 2
+        button(c, "Use my wallpaper", if (dw) "In use – the panel frosts your real wallpaper" else "Needs storage permission on Android 10", dw) {
+            if (checkSelfPermission(android.Manifest.permission.READ_EXTERNAL_STORAGE) == android.content.pm.PackageManager.PERMISSION_GRANTED) { Prefs.wallpaperSource = 2; Prefs.wallpaperStamp = System.currentTimeMillis(); build() }
+            else requestPermissions(arrayOf(android.Manifest.permission.READ_EXTERNAL_STORAGE), 41) }
         c = card("Permissions (optional)")
         val ws = Sys.canWrite(this); button(c, "Modify system settings", if (ws) "Granted" else "Needed for brightness, rotation, timeout", ws) { startActivity(Sys.writeSettingsIntent(this)) }
         val dnd = Sys.dndAccess(this); button(c, "Do Not Disturb access", if (dnd) "Granted" else "Needed to toggle Do Not Disturb", dnd) { startActivity(Sys.dndAccessIntent()) }

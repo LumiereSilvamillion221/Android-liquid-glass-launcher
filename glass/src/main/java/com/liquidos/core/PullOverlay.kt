@@ -26,12 +26,15 @@ abstract class PullOverlay(ctx: Context) : FrameLayout(ctx) {
     open fun onShown() {}
     open fun onHidden() {}
     open fun onWillShow() {}
+    /** Overlays that sit over the home screen refract a live snapshot of it. */
+    open val usesLive: Boolean get() = false
 
     private fun setProgress(p: Float) {
         val was = progress
         progress = p.coerceIn(0f, 1f)
         if (was <= 0.0005f && progress > 0.0005f) { visibility = View.VISIBLE; onWillShow() }
         if (progress <= 0.0005f) { if (visibility != View.GONE) visibility = View.GONE }
+        if (usesLive) { Backdrop.liveMix = progress; if (progress <= 0.0005f) com.liquidos.glass.LiveBackdrop.release() }
         applyProgress(progress)
         onProgress?.invoke(progress)
         Backdrop.moved()

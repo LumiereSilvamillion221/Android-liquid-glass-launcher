@@ -79,6 +79,7 @@ class NotificationPanelView(private val act: GlassActivity, private val host: Ho
     interface Host { fun dismiss(); fun openSystemSettings(i: Intent) }
 
     private val frost = FrostView(act, 1.05f)
+    override val usesLive: Boolean get() = true
     private val content = LinearLayout(act)
     private val list = LinearLayout(act)
     private val scroll = ScrollView(act)
@@ -118,7 +119,7 @@ class NotificationPanelView(private val act: GlassActivity, private val host: Ho
     override fun onWillShow() { rebuild() }
 
     override fun applyProgress(p: Float) {
-        frost.alpha = p; content.alpha = (p * 1.2f).coerceIn(0f, 1f); content.translationY = -(1f - p) * height * 0.08f
+        frost.alpha = p; frost.blend = p; content.alpha = (p * 1.2f).coerceIn(0f, 1f); content.translationY = -(1f - p) * height * 0.06f
     }
 
     private fun appInfo(pkg: String) {

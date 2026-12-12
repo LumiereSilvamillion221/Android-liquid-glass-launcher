@@ -12,6 +12,23 @@ import com.liquidos.core.*
 import com.liquidos.launcher.data.*
 import kotlin.math.hypot
 
+/** Soft two-layer contact shadow under each icon: lifts icons off the wallpaper (cached per size/shape, shared by all icons). */
+object IconShadow {
+    private val cache = HashMap<String, Bitmap>()
+    fun pad(size: Int) = size * 0.24f
+    fun get(size: Int, shape: Int): Bitmap = cache.getOrPut("$size,$shape") {
+        val pad = pad(size); val bw = (size + 2 * pad).toInt()
+        val b = Bitmap.createBitmap(bw, bw, Bitmap.Config.ARGB_8888); val c = Canvas(b)
+        val path = IconCache.shapePath(shape, size.toFloat())
+        val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        p.color = 0x59000000; p.maskFilter = BlurMaskFilter(size * 0.09f, BlurMaskFilter.Blur.NORMAL)
+        c.save(); c.translate(pad, pad + size * 0.075f); c.drawPath(path, p); c.restore()
+        p.color = 0x66000000; p.maskFilter = BlurMaskFilter(size * 0.025f, BlurMaskFilter.Blur.NORMAL)
+        c.save(); c.translate(pad, pad + size * 0.02f); c.drawPath(path, p); c.restore()
+        b
+    }
+}
+
 /** One home/drawer cell: squircle icon (or glass folder with mini-icons), notification badge, label. Also drives long-press + drag. */
 class AppIconView(ctx: Context) : View(ctx) {
     interface Host {
@@ -89,6 +106,7 @@ class AppIconView(ctx: Context) : View(ctx) {
         val top = ((height - total) / 2f).coerceAtLeast(0f)
         val left = cx - iconPx / 2f
         val e = entry ?: return
+        if (iconPx > 0) { val pd = IconShadow.pad(iconPx); c.drawBitmap(IconShadow.get(iconPx, Prefs.iconShape), left - pd, top - pd, paint) }
         if (e.folder) drawFolder(c, left, top) else bmp?.let { c.drawBitmap(it, left, top, paint) }
         if (badge > 0) {
             val r = 9.dp; val bx = left + iconPx - r * 0.4f; val by = top + r * 0.4f

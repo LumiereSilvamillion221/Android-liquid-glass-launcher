@@ -14,12 +14,21 @@ import kotlin.math.min
 /** How a control behaves on Android 10 - shown to the user as a badge so nothing pretends to work when it cannot. */
 enum class Support { DIRECT, SETTINGS, PERMISSION }
 
-/** Square or round glass control. Badge (top-right): arrow = opens Android Settings, lock = needs a permission first. */
-class ControlTile(ctx: Context, val glyph: Glyph, val title: String, val support: Support, val round: Boolean = false) : View(ctx) {
-    val glass = GlassPainter(this).apply { shadow = false }
+/** Square or round glass control. Badge (top-right): arrow = opens Android Settings, lock = needs a permission first. Turning on blooms the accent from the fingertip. */
+class ControlTile(ctx: Context, val glyph: Glyph, val title: String, val support: Support, val round: Boolean = false) : View(ctx), HasGlass {
+    override val glass = GlassPainter(this).apply { elevation = 0.55f }
     var active = false
+        set(v) {
+            if (field == v) return
+            field = v
+            if (isLaidOut) { reveal.animateTo(if (v) 1f else 0f); pop.snap(0.72f); pop.animateTo(1f) } else reveal.snap(if (v) 1f else 0f)
+        }
     var needsPermission = false
     var unavailable = false
+    private var ox = 0.5f
+    private var oy = 0.5f
+    private val reveal = Spring(0f, 0.002f).apply { stiffness = 150f; damping = 16f; onUpdate = { invalidate() } }
+    private val pop = Spring(1f, 0.002f).apply { stiffness = 520f; damping = 11f; onUpdate = { invalidate() } }
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
     private val rim = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 1.1f.dp }
 
@@ -27,30 +36,36 @@ class ControlTile(ctx: Context, val glyph: Glyph, val title: String, val support
     override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) { super.onSizeChanged(w, h, ow, oh); glass.sizeChanged(w, h) }
     override fun onAttachedToWindow() { super.onAttachedToWindow(); Backdrop.register(this) }
     override fun onDetachedFromWindow() { Backdrop.unregister(this); super.onDetachedFromWindow() }
+    override fun onTouchEvent(e: MotionEvent): Boolean {
+        if (e.actionMasked == MotionEvent.ACTION_DOWN && width > 0) { ox = e.x / width; oy = e.y / height }
+        return super.onTouchEvent(e)
+    }
 
     override fun onDraw(c: Canvas) {
         val t = Themes.current
         val w = width.toFloat(); val h = height.toFloat()
+        val rv = reveal.value.coerceIn(0f, 1f)
         alpha = if (unavailable) 0.4f else 1f
-        val gc = if (active) Color.WHITE else t.text
+        val gc = lerpColor(t.text, Color.WHITE, rv)
         if (!round) {
             glass.radius = min(w, h) * 0.30f
-            glass.accentFill = if (active) t.accent else 0
+            glass.accentFill = if (rv > 0.001f) t.accent else 0; glass.accentReveal = rv; glass.accentOx = ox; glass.accentOy = oy
             glass.draw(c)
             p.style = Paint.Style.FILL; p.color = gc
-            Glyphs.draw(c, glyph, w / 2f, h * 0.42f, min(w, h) * 0.40f, p)
-            p.textSize = 10.sp; p.textAlign = Paint.Align.CENTER; p.color = gc.withAlpha(0.85f); p.typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+            Glyphs.draw(c, glyph, w / 2f, h * 0.42f, min(w, h) * 0.40f * pop.value, p)
+            p.textSize = 10.sp; p.textAlign = Paint.Align.CENTER; p.color = gc.withAlpha(0.88f); p.typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
             c.drawText(title, w / 2f, h - 11.dp, p)
         } else {
             val d = min(w, h - 16.dp) * 0.86f
             val cx = w / 2f; val cy = 4.dp + d / 2f
             p.style = Paint.Style.FILL
-            p.color = if (active) t.accent else (if (t.dark) 0x2EFFFFFF else 0x1F000000)
+            p.color = if (t.dark) 0x30FFFFFF else 0x1F000000
             c.drawCircle(cx, cy, d / 2f, p)
-            p.shader = LinearGradient(0f, cy - d / 2f, 0f, cy + d / 2f, 0x40FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP)
+            if (rv > 0.001f) { p.color = t.accent; c.drawCircle(cx + (ox - 0.5f) * d * (1f - rv) * 0.4f, cy + (oy - 0.5f) * d * (1f - rv) * 0.4f, d / 2f * rv, p) }
+            p.shader = LinearGradient(0f, cy - d / 2f, 0f, cy + d / 2f, 0x4AFFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP)
             c.drawCircle(cx, cy, d / 2f, p); p.shader = null
-            rim.color = Color.WHITE.withAlpha(if (active) 0.55f else 0.28f); c.drawCircle(cx, cy, d / 2f - 0.6f.dp, rim)
-            p.color = gc; Glyphs.draw(c, glyph, cx, cy, d * 0.46f, p)
+            rim.color = Color.WHITE.withAlpha(0.30f + 0.28f * rv); c.drawCircle(cx, cy, d / 2f - 0.6f.dp, rim)
+            p.color = gc; Glyphs.draw(c, glyph, cx, cy, d * 0.46f * pop.value, p)
             p.textSize = 10.sp; p.textAlign = Paint.Align.CENTER; p.color = t.textDim; p.typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
             c.drawText(title, cx, h - 2.dp, p)
         }
@@ -95,7 +110,7 @@ class CCGrid(ctx: Context, private val cols: Int, private val gap: Float) : View
 class BatteryCard(ctx: Context) : GlassFrame(ctx) {
     var level = 100; var status = ""; var charging = false
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
-    init { glass.radius = 24.dp; glass.shadow = false; contentDescription = "Battery" }
+    init { glass.radius = 24.dp; glass.elevation = 0.8f; contentDescription = "Battery" }
     override fun onDraw(c: Canvas) {
         super.onDraw(c)
         val t = Themes.current; val h = height.toFloat()

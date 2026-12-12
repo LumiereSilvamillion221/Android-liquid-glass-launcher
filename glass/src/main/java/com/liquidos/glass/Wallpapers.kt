@@ -47,9 +47,22 @@ object Wallpapers {
         for (blob in p.blobs) {
             val rgb = blob.color and 0x00FFFFFF
             paint.shader = RadialGradient(blob.x * b.width, blob.y * b.height, blob.r * m,
-                intArrayOf((0xD0 shl 24) or rgb, (0x60 shl 24) or rgb, rgb), floatArrayOf(0f, 0.5f, 1f), Shader.TileMode.CLAMP)
+                intArrayOf((0xE4 shl 24) or rgb, (0x70 shl 24) or rgb, rgb), floatArrayOf(0f, 0.5f, 1f), Shader.TileMode.CLAMP)
             cv.drawRect(0f, 0f, b.width.toFloat(), b.height.toFloat(), paint)
         }
+        // soft bokeh orbs + film grain: detail for the glass to bend and frost
+        val rnd = java.util.Random(11L + id)
+        for (i in 0 until 10) {
+            val cx = rnd.nextFloat() * b.width; val cy = rnd.nextFloat() * b.height; val r = (0.05f + rnd.nextFloat() * 0.17f) * m
+            paint.style = Paint.Style.FILL
+            paint.shader = RadialGradient(cx, cy, r, intArrayOf(0x38FFFFFF, 0x14FFFFFF, 0x00FFFFFF), floatArrayOf(0f, 0.72f, 1f), Shader.TileMode.CLAMP)
+            cv.drawCircle(cx, cy, r, paint)
+            paint.shader = null; paint.style = Paint.Style.STROKE; paint.strokeWidth = max(1f, r * 0.018f); paint.color = 0x22FFFFFF
+            cv.drawCircle(cx, cy, r * 0.97f, paint)
+        }
+        paint.style = Paint.Style.FILL
+        paint.shader = BitmapShader(Noise.tile, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT); paint.alpha = 34
+        cv.drawRect(0f, 0f, b.width.toFloat(), b.height.toFloat(), paint)
         return b
     }
 

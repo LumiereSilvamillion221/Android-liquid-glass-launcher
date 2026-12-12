@@ -8,9 +8,9 @@ import android.view.View
 import com.liquidos.core.*
 import kotlin.math.max
 
-/** Tall (or wide) glass slider: fill + glyph that flips colour as the fill passes it, like iOS. */
-class GlassSlider(ctx: Context, var glyph: Glyph, private val vertical: Boolean) : View(ctx) {
-    val glass = GlassPainter(this).apply { shadow = false }
+/** Tall (or wide) glass slider. The fill has a liquid meniscus that bulges while you drag and wobbles back, and the body stretches elastically past its ends. */
+class GlassSlider(ctx: Context, var glyph: Glyph, private val vertical: Boolean) : View(ctx), HasGlass {
+    override val glass = GlassPainter(this).apply { elevation = 0.45f }
     var value = 0.5f
         set(v) { field = v.coerceIn(0f, 1f); invalidate() }
     var locked = false
@@ -21,6 +21,16 @@ class GlassSlider(ctx: Context, var glyph: Glyph, private val vertical: Boolean)
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
     private val full = RectF()
+    private val shape = Path()
+    private val region = Path()
+    private val amp = Spring(0f, 0.05f).apply { stiffness = 300f; damping = 8.5f; onUpdate = { invalidate() } }
+    private val stretch = Spring(0f, 0.0008f).apply { stiffness = 240f; damping = 13f; onUpdate = { applyStretch(it) } }
+
+    private fun applyStretch(s: Float) {
+        val a = Math.abs(s)
+        if (vertical) { pivotX = width / 2f; pivotY = if (s >= 0f) height.toFloat() else 0f; scaleY = 1f + a; scaleX = 1f - a * 0.4f }
+        else { pivotY = height / 2f; pivotX = if (s >= 0f) 0f else width.toFloat(); scaleX = 1f + a; scaleY = 1f - a * 0.4f }
+    }
 
     override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) { super.onSizeChanged(w, h, ow, oh); glass.sizeChanged(w, h) }
     override fun onAttachedToWindow() { super.onAttachedToWindow(); Backdrop.register(this) }
@@ -31,24 +41,29 @@ class GlassSlider(ctx: Context, var glyph: Glyph, private val vertical: Boolean)
         val w = width.toFloat(); val h = height.toFloat()
         val r = if (vertical) w * 0.34f else h * 0.5f
         glass.radius = r; glass.draw(c)
-        fill.color = if (t.dark) Color.WHITE.withAlpha(0.93f) else t.accent
-        full.set(0f, 0f, w, h)
-        val fr = if (vertical) RectF(0f, h * (1f - value), w, h) else RectF(0f, 0f, w * value, h)
-        c.save(); c.clipRect(fr); c.drawRoundRect(full, r, r, fill); c.restore()
+        full.set(0f, 0f, w, h); shape.reset(); shape.addRoundRect(full, r, r, Path.Direction.CW)
+        region.reset(); val a = amp.value
+        if (vertical) { val top = h * (1f - value); region.moveTo(0f, h); region.lineTo(0f, top); region.quadTo(w / 2f, top - a * 2f, w, top); region.lineTo(w, h); region.close() }
+        else { val right = w * value; region.moveTo(0f, 0f); region.lineTo(right, 0f); region.quadTo(right + a * 2f, h / 2f, right, h); region.lineTo(0f, h); region.close() }
+        region.op(shape, Path.Op.INTERSECT)
+        fill.shader = if (vertical) LinearGradient(0f, 0f, 0f, h, if (t.dark) intArrayOf(0xFFFFFFFF.toInt(), 0xFFE4E8F4.toInt()) else intArrayOf(t.accent, lerpColor(t.accent, 0xFF000000.toInt(), 0.2f)), null, Shader.TileMode.CLAMP)
+                    else LinearGradient(0f, 0f, 0f, h, if (t.dark) intArrayOf(0xFFFFFFFF.toInt(), 0xFFE4E8F4.toInt()) else intArrayOf(t.accent, lerpColor(t.accent, 0xFF000000.toInt(), 0.2f)), null, Shader.TileMode.CLAMP)
+        c.drawPath(region, fill)
         val gx = if (vertical) w / 2f else h * 0.55f
         val gy = if (vertical) h - w * 0.55f else h / 2f
         val gs = (if (vertical) w else h) * 0.42f
         p.style = Paint.Style.FILL
-        c.save(); c.clipRect(fr); p.color = if (t.dark) 0xFF1C1C21.toInt() else Color.WHITE; Glyphs.draw(c, glyph, gx, gy, gs, p); c.restore()
-        c.save()
-        if (vertical) c.clipRect(0f, 0f, w, h * (1f - value)) else c.clipRect(w * value, 0f, w, h)
-        p.color = t.text; Glyphs.draw(c, glyph, gx, gy, gs, p); c.restore()
+        c.save(); c.clipPath(region); p.color = if (t.dark) 0xFF1C1C21.toInt() else Color.WHITE; Glyphs.draw(c, glyph, gx, gy, gs, p); c.restore()
+        c.save(); c.clipOutPath(region); p.color = t.text; Glyphs.draw(c, glyph, gx, gy, gs, p); c.restore()
         if (locked) { p.color = t.text.withAlpha(0.7f); Glyphs.draw(c, Glyph.LOCK, w - 13.dp, 13.dp, 11.dp, p) }
     }
 
     private fun setFrom(e: MotionEvent) {
-        val v = if (vertical) 1f - e.y / height else e.x / width
-        value = v; onChange?.invoke(value)
+        val raw = if (vertical) 1f - e.y / height else e.x / width
+        value = raw
+        val over = if (raw > 1f) raw - 1f else if (raw < 0f) raw else 0f
+        stretch.snap((over * 0.18f).coerceIn(-0.06f, 0.06f))
+        onChange?.invoke(value)
     }
 
     override fun onTouchEvent(e: MotionEvent): Boolean {
@@ -56,10 +71,10 @@ class GlassSlider(ctx: Context, var glyph: Glyph, private val vertical: Boolean)
             MotionEvent.ACTION_DOWN -> {
                 parent?.requestDisallowInterceptTouchEvent(true)
                 blocked = locked; if (blocked) { onBlocked?.invoke(); return true }
-                setFrom(e)
+                amp.animateTo(5.dp); setFrom(e)
             }
             MotionEvent.ACTION_MOVE -> if (!blocked) setFrom(e)
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> if (!blocked) onCommit?.invoke(value)
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> if (!blocked) { onCommit?.invoke(value); amp.animateTo(0f); stretch.animateTo(0f) }
         }
         return true
     }
