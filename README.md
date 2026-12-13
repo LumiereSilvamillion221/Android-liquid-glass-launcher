@@ -4,19 +4,31 @@ A real, installable Android home screen (not a wallpaper pack): launcher, app dr
 notification panel and a full settings page — drawn entirely with custom Canvas rendering, **no third‑party libraries
 and no AndroidX**. Minimum SDK 29 (Android 10); no root, no ADB, no privileged permissions.
 
-| Home | Drawer | Control Center |
+| Home | App drawer | Control Center |
 |---|---|---|
 | ![Home](docs/screenshots/home.jpg) | ![Drawer](docs/screenshots/drawer.jpg) | ![Control Center](docs/screenshots/control-center.jpg) |
 
-| Folder | Notifications | Settings |
+| Mid‑pull (progressive blur + staggered entrance) | Standalone Control Center | Notifications |
 |---|---|---|
-| ![Folder](docs/screenshots/folder.jpg) | ![Notifications](docs/screenshots/notifications.jpg) | ![Settings](docs/screenshots/settings.jpg) |
+| ![Mid-pull](docs/screenshots/mid-pull.jpg) | ![Standalone](docs/screenshots/standalone.jpg) | ![Notifications](docs/screenshots/notifications.jpg) |
 
-*Screenshots are from the Android 10 (API 29) emulator in CI.*
+*Screenshots are from the Android 10 (API 29) emulator in CI. The mid‑pull frame is captured with the finger held part‑way through the gesture.*
+
+## What's in the repo — two apps, one glass engine
+
+| Module | What it is |
+|---|---|
+| `:glass` | the Liquid Glass engine, spring physics, UI kit (see [docs/GLASS_ENGINE.md](docs/GLASS_ENGINE.md)) |
+| `:controlcenter` | the Control Center, its Quick Settings tile and the Android 10 system wrappers — developed and tested on its own |
+| `:app` | **Liquid OS**, the launcher (`LiquidOS-*.apk`) |
+| `:ccapp` | **Liquid Control Center**, a standalone app that works with *any* launcher (`LiquidControlCenter-*.apk`) |
+
+The standalone app opens the Control Center over any app from a Quick Settings tile or an app shortcut. Because Android 10 gives an app no way to blur
+*another app's* pixels, it frosts a full‑screen blurred wallpaper (optionally your real wallpaper) instead; inside the launcher the glass refracts the live home screen.
 
 ## Install
 
-1. Download **`LiquidOS-debug.apk`** (or `LiquidOS-release.apk`) from the
+1. Download **`LiquidOS-debug.apk`** (launcher) and/or **`LiquidControlCenter-debug.apk`** (standalone Control Center); the `-release` builds are R8‑minified. Both are on the
    [latest build](https://github.com/LumiereSilvamillion221/Android-liquid-glass-launcher/releases/tag/latest-build).
    It is rebuilt automatically on every push.
 2. Allow *Install unknown apps* for your browser/file manager and install it.
@@ -51,7 +63,7 @@ Expandable **Connectivity / Display / Sound / Device** panels add the remaining 
 
 ## Customisation (Settings → Liquid Settings)
 
-Glass transparency · blur intensity · accent colour · theme (auto/dark/light) · wallpaper (6 gradients, your photo, device wallpaper) ·
+Glass transparency · **Lite glass** (fewer effects; on by default for low‑RAM phones) · motion lighting · blur intensity · accent colour · theme (auto/dark/light) · wallpaper (6 gradients, your photo, device wallpaper) ·
 parallax · icon size · icon shape · labels · dock transparency/labels · animation level (off/reduced/full) · gesture sensitivity ·
 Control Center panel order & visibility. Everything persists across restarts.
 
@@ -83,22 +95,16 @@ toggles real settings, posts test notifications, smoke‑tests the release APK) 
 ## Code map
 
 ```
-core/           Prefs, themes, spring physics, PullOverlay base, GlassActivity (edge‑to‑edge + insets)
-glass/          the Liquid Glass engine: cached blurred backdrop, GlassPainter, wallpapers, glyph icon set
-data/           LauncherApps repository, icon cache (squircle masking), persistent home model
-home/           HomeView (gestures, drag & drop, folders, menus), pager, icon grid, Today widgets
-drawer/         app drawer
-controlcenter/  tiles, sliders, panels, Control Center view/overlay/activity, Quick Settings tile
-system/         defensive wrappers over the public Android 10 APIs
-notifications/  listener service, store, notification panel
-settings/       settings screen
-weather/        pluggable weather provider
+glass/          :glass         core (prefs, themes, springs, PullOverlay, GlassActivity) + glass (GlassPainter, Backdrop, LiveBackdrop, Light, wallpapers, glyphs, UI kit)
+controlcenter/  :controlcenter tiles, panels, Control Center view/overlay/activity, Quick Settings tile, system/ (Sys, Torch, SystemWatcher)
+app/            :app           launcher: home (HomeView, pager, icon grid, Today widgets), drawer, notifications, settings, weather, data
+ccapp/          :ccapp         standalone Control Center app
 ```
 
 See **[docs/ANDROID10_LIMITATIONS.md](docs/ANDROID10_LIMITATIONS.md)** for the feasibility assessment, exactly what was verified on Android 10, and what is not implemented.
 
 ## Known limitations
 
-* Glass blurs the *wallpaper*, not live content behind a panel; "refraction" is an edge approximation.
+* "Refraction" is a three‑ring edge lens, not a physical simulation. Over *other apps* the Control Center cannot blur what is underneath (Android 10 limit); inside the launcher it blurs the live home screen.
 * Not yet implemented: third‑party Android widgets, edge‑swipe overlay over other apps, accessibility lock/shade gestures, icon packs, drag from drawer to home, work profile.
-* Frame rate and battery use have **not** been measured on real hardware (CI emulator renders in software).
+* Frame rate, battery use and tilt response have **not** been measured on real hardware (the CI emulator renders in software and has no gyro). Use *Lite glass* if an older phone feels heavy.

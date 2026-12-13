@@ -32,9 +32,9 @@ adb shell input keyevent KEYCODE_BACK; sleep 5
 adb shell "input motionevent DOWN $(x 85) $(y 8); sleep 0.3; input motionevent MOVE $(x 85) $(y 18); sleep 0.3; input motionevent MOVE $(x 85) $(y 27); sleep 3"
 snap 03b_cc_mid_pull 1
 adb shell "input motionevent UP $(x 85) $(y 27)"; sleep 6; adb shell input keyevent KEYCODE_BACK; sleep 6
-adb shell "input motionevent DOWN $(x 50) $(y 88); sleep 0.3; input motionevent MOVE $(x 50) $(y 75); sleep 0.3; input motionevent MOVE $(x 50) $(y 64); sleep 3"
+adb shell "input motionevent DOWN $(x 88) $(y 88); sleep 0.3; input motionevent MOVE $(x 88) $(y 75); sleep 0.3; input motionevent MOVE $(x 88) $(y 64); sleep 3"
 snap 02b_drawer_mid_pull 1
-adb shell "input motionevent UP $(x 50) $(y 64)"; sleep 6; adb shell input keyevent KEYCODE_BACK; sleep 6
+adb shell "input motionevent UP $(x 88) $(y 64)"; sleep 6; adb shell input keyevent KEYCODE_BACK; sleep 6
 swipe 15 8 15 60 350;  snap 04_notifications 6                    # swipe down, top-left: notifications
 adb shell input keyevent KEYCODE_BACK; sleep 5
 swipe 50 40 50 75 350; snap 05_search_gesture 6                   # swipe down elsewhere: search

@@ -51,19 +51,11 @@ This document records, for every requested capability, **how Android 10 treats i
 | Accessibility actions (double‑tap to lock, open system shade) | 3 | ❌ not implemented | ❌ |
 | Icon packs, drag from drawer to home, drag icons out of folders, work‑profile apps | – | ❌ (menu actions *Add to Home* / *Remove from Folder* cover the first three) | ❌ |
 
-## Rendering (why it is fast enough on weak hardware)
+## Rendering
 
-Android 10 has **no `RenderEffect`, no window blur and no AGSL/runtime shaders** (these arrive in API 31/33), so real‑time blur
-is not an option. Liquid OS therefore:
-
-1. blurs the wallpaper **once** (at ~1/14 scale, 3‑pass box blur, +45 % saturation) on a background thread and caches it;
-2. makes every glass surface sample *the part of that cached bitmap that lies behind it* with a `BitmapShader` (aligned to the view's window position and the wallpaper parallax offset) – i.e. one textured rounded‑rect per surface per frame, never a per‑frame blur;
-3. layers a refraction band (the backdrop magnified 1.16× around the centre, visible only along the rim), a theme tint (the *glass transparency* setting), a top sheen gradient, and a specular rim gradient;
-4. bakes soft shadows into small cached bitmaps (shadow only *outside* the shape, so translucent glass doesn't show a dark box through it);
-5. animates only translation/alpha/scale (GPU‑composited) with a Choreographer spring integrator; the user can switch animations to *Reduced* or *Off*.
-
-Limits of this approach: the glass blurs the **wallpaper**, not live content behind it (icons/windows under a panel are not
-blurred), and "refraction" is an edge‑displacement approximation, not a physical simulation.
+Android 10 has no `RenderEffect`, window blur or AGSL shaders, so Liquid OS builds the glass from cached blurred bitmaps, baked material layers, a three‑ring edge lens,
+a `PixelCopy` snapshot of its own window for live refraction, and a tilt‑driven light. Details, costs and limits: **[GLASS_ENGINE.md](GLASS_ENGINE.md)**.
+A *Lite glass* mode drops the lens, live blur and prism for weaker phones (default on for Android's low‑RAM devices).
 
 ## What still needs a physical Android 10 device
 
