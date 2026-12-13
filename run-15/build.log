@@ -1,0 +1,347 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.7/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :controlcenter:preBuild UP-TO-DATE
+> Task :controlcenter:preDebugBuild UP-TO-DATE
+> Task :glass:preBuild UP-TO-DATE
+> Task :glass:preDebugBuild UP-TO-DATE
+> Task :controlcenter:writeDebugAarMetadata
+> Task :glass:writeDebugAarMetadata
+> Task :app:generateDebugResValues FROM-CACHE
+> Task :controlcenter:generateDebugResValues FROM-CACHE
+> Task :app:checkDebugAarMetadata
+> Task :controlcenter:generateDebugResources FROM-CACHE
+> Task :controlcenter:packageDebugResources FROM-CACHE
+> Task :glass:generateDebugResValues FROM-CACHE
+> Task :glass:generateDebugResources FROM-CACHE
+> Task :glass:packageDebugResources FROM-CACHE
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources FROM-CACHE
+> Task :app:mergeDebugResources FROM-CACHE
+> Task :app:packageDebugResources FROM-CACHE
+> Task :app:parseDebugLocalResources FROM-CACHE
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug FROM-CACHE
+> Task :controlcenter:extractDeepLinksDebug FROM-CACHE
+> Task :controlcenter:processDebugManifest FROM-CACHE
+> Task :glass:extractDeepLinksDebug FROM-CACHE
+> Task :glass:processDebugManifest FROM-CACHE
+> Task :app:processDebugMainManifest FROM-CACHE
+> Task :app:processDebugManifest FROM-CACHE
+> Task :app:processDebugManifestForPackage FROM-CACHE
+> Task :controlcenter:compileDebugLibraryResources FROM-CACHE
+> Task :controlcenter:parseDebugLocalResources FROM-CACHE
+> Task :controlcenter:generateDebugRFile FROM-CACHE
+> Task :glass:compileDebugLibraryResources FROM-CACHE
+> Task :glass:parseDebugLocalResources FROM-CACHE
+> Task :glass:generateDebugRFile FROM-CACHE
+> Task :app:processDebugResources FROM-CACHE
+> Task :controlcenter:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :glass:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :glass:compileDebugKotlin FROM-CACHE
+> Task :glass:javaPreCompileDebug FROM-CACHE
+> Task :glass:compileDebugJavaWithJavac NO-SOURCE
+> Task :controlcenter:javaPreCompileDebug FROM-CACHE
+> Task :app:javaPreCompileDebug FROM-CACHE
+> Task :glass:bundleLibCompileToJarDebug
+> Task :app:mergeDebugShaders
+> Task :controlcenter:compileDebugKotlin FROM-CACHE
+> Task :controlcenter:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :controlcenter:bundleLibCompileToJarDebug
+> Task :controlcenter:mergeDebugShaders
+> Task :app:compileDebugKotlin FROM-CACHE
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :controlcenter:compileDebugShaders NO-SOURCE
+> Task :controlcenter:generateDebugAssets UP-TO-DATE
+> Task :controlcenter:packageDebugAssets
+> Task :glass:mergeDebugShaders
+> Task :glass:compileDebugShaders NO-SOURCE
+> Task :glass:generateDebugAssets UP-TO-DATE
+> Task :glass:packageDebugAssets
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets FROM-CACHE
+> Task :controlcenter:bundleLibRuntimeToJarDebug
+> Task :app:desugarDebugFileDependencies FROM-CACHE
+> Task :glass:bundleLibRuntimeToJarDebug
+> Task :app:dexBuilderDebug FROM-CACHE
+> Task :app:mergeDebugGlobalSynthetics FROM-CACHE
+> Task :app:processDebugJavaRes
+> Task :controlcenter:processDebugJavaRes
+> Task :glass:processDebugJavaRes
+> Task :app:mergeDebugStartupProfile
+> Task :app:checkDebugDuplicateClasses
+> Task :controlcenter:bundleLibRuntimeToDirDebug
+> Task :glass:bundleLibRuntimeToDirDebug
+> Task :app:mergeExtDexDebug FROM-CACHE
+> Task :app:mergeProjectDexDebug FROM-CACHE
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeLibDexDebug FROM-CACHE
+> Task :controlcenter:mergeDebugJniLibFolders
+> Task :controlcenter:mergeDebugNativeLibs NO-SOURCE
+> Task :controlcenter:copyDebugJniLibsProjectOnly
+> Task :glass:mergeDebugJniLibFolders
+> Task :glass:mergeDebugNativeLibs NO-SOURCE
+> Task :glass:copyDebugJniLibsProjectOnly
+> Task :app:mergeDebugJavaResource
+> Task :app:validateSigningDebug
+> Task :app:mergeDebugNativeLibs NO-SOURCE
+> Task :app:stripDebugDebugSymbols NO-SOURCE
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :ccapp:preBuild UP-TO-DATE
+> Task :ccapp:preDebugBuild UP-TO-DATE
+> Task :ccapp:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :ccapp:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ccapp:checkDebugAarMetadata
+> Task :ccapp:generateDebugResValues FROM-CACHE
+> Task :ccapp:mapDebugSourceSetPaths
+> Task :ccapp:generateDebugResources FROM-CACHE
+> Task :ccapp:mergeDebugResources FROM-CACHE
+> Task :ccapp:packageDebugResources FROM-CACHE
+> Task :ccapp:parseDebugLocalResources FROM-CACHE
+> Task :ccapp:createDebugCompatibleScreenManifests
+> Task :ccapp:extractDeepLinksDebug FROM-CACHE
+> Task :ccapp:processDebugMainManifest FROM-CACHE
+> Task :ccapp:processDebugManifest FROM-CACHE
+> Task :ccapp:processDebugManifestForPackage FROM-CACHE
+> Task :ccapp:processDebugResources FROM-CACHE
+> Task :ccapp:compileDebugKotlin FROM-CACHE
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :ccapp:javaPreCompileDebug FROM-CACHE
+> Task :ccapp:compileDebugJavaWithJavac NO-SOURCE
+> Task :ccapp:mergeDebugShaders
+> Task :ccapp:compileDebugShaders NO-SOURCE
+> Task :ccapp:generateDebugAssets UP-TO-DATE
+> Task :ccapp:mergeDebugAssets
+> Task :ccapp:compressDebugAssets FROM-CACHE
+> Task :ccapp:desugarDebugFileDependencies FROM-CACHE
+> Task :ccapp:dexBuilderDebug FROM-CACHE
+> Task :ccapp:mergeDebugGlobalSynthetics FROM-CACHE
+> Task :ccapp:processDebugJavaRes
+> Task :ccapp:checkDebugDuplicateClasses
+> Task :ccapp:mergeDebugStartupProfile
+> Task :ccapp:mergeExtDexDebug FROM-CACHE
+> Task :ccapp:mergeDebugJavaResource
+> Task :ccapp:mergeLibDexDebug FROM-CACHE
+> Task :ccapp:mergeProjectDexDebug FROM-CACHE
+> Task :ccapp:mergeDebugJniLibFolders
+> Task :ccapp:mergeDebugNativeLibs NO-SOURCE
+> Task :ccapp:stripDebugDebugSymbols NO-SOURCE
+> Task :ccapp:validateSigningDebug
+> Task :ccapp:writeDebugAppMetadata
+> Task :ccapp:writeDebugSigningConfigVersions
+> Task :controlcenter:stripDebugDebugSymbols NO-SOURCE
+> Task :controlcenter:copyDebugJniLibsProjectAndLocalJars
+> Task :controlcenter:extractDebugAnnotations FROM-CACHE
+> Task :controlcenter:extractDeepLinksForAarDebug FROM-CACHE
+> Task :controlcenter:mergeDebugGeneratedProguardFiles
+> Task :controlcenter:mergeDebugConsumerProguardFiles
+> Task :ccapp:packageDebug
+> Task :ccapp:createDebugApkListingFileRedirect
+> Task :ccapp:assembleDebug
+> Task :controlcenter:prepareDebugArtProfile
+> Task :controlcenter:prepareLintJarForPublish
+> Task :glass:stripDebugDebugSymbols NO-SOURCE
+> Task :controlcenter:mergeDebugJavaResource
+> Task :glass:copyDebugJniLibsProjectAndLocalJars
+> Task :controlcenter:syncDebugLibJars FROM-CACHE
+> Task :controlcenter:bundleDebugAar
+> Task :controlcenter:assembleDebug
+> Task :glass:extractDebugAnnotations FROM-CACHE
+> Task :glass:extractDeepLinksForAarDebug FROM-CACHE
+> Task :glass:mergeDebugGeneratedProguardFiles
+> Task :glass:mergeDebugConsumerProguardFiles
+> Task :glass:prepareDebugArtProfile
+> Task :glass:prepareLintJarForPublish
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:mergeReleaseJniLibFolders
+> Task :controlcenter:preReleaseBuild UP-TO-DATE
+> Task :glass:mergeDebugJavaResource
+> Task :controlcenter:mergeReleaseJniLibFolders
+> Task :glass:syncDebugLibJars FROM-CACHE
+> Task :glass:bundleDebugAar
+> Task :glass:assembleDebug
+> Task :controlcenter:mergeReleaseNativeLibs NO-SOURCE
+> Task :glass:preReleaseBuild UP-TO-DATE
+> Task :controlcenter:copyReleaseJniLibsProjectOnly
+> Task :glass:mergeReleaseJniLibFolders
+> Task :glass:mergeReleaseNativeLibs NO-SOURCE
+> Task :glass:copyReleaseJniLibsProjectOnly
+> Task :controlcenter:generateReleaseResValues FROM-CACHE
+> Task :app:mergeReleaseNativeLibs NO-SOURCE
+> Task :app:stripReleaseDebugSymbols NO-SOURCE
+> Task :app:extractReleaseNativeSymbolTables NO-SOURCE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :controlcenter:generateReleaseResources FROM-CACHE
+> Task :controlcenter:packageReleaseResources FROM-CACHE
+> Task :controlcenter:parseReleaseLocalResources FROM-CACHE
+> Task :controlcenter:generateReleaseRFile FROM-CACHE
+> Task :glass:generateReleaseResValues FROM-CACHE
+> Task :glass:generateReleaseResources FROM-CACHE
+> Task :glass:packageReleaseResources FROM-CACHE
+> Task :glass:parseReleaseLocalResources FROM-CACHE
+> Task :glass:generateReleaseRFile FROM-CACHE
+> Task :glass:compileReleaseKotlin FROM-CACHE
+> Task :glass:javaPreCompileRelease FROM-CACHE
+> Task :glass:compileReleaseJavaWithJavac NO-SOURCE
+> Task :controlcenter:javaPreCompileRelease FROM-CACHE
+> Task :glass:bundleLibCompileToJarRelease
+> Task :glass:mergeReleaseGeneratedProguardFiles
+> Task :controlcenter:compileReleaseKotlin FROM-CACHE
+> Task :controlcenter:compileReleaseJavaWithJavac NO-SOURCE
+> Task :controlcenter:mergeReleaseGeneratedProguardFiles
+> Task :controlcenter:exportReleaseConsumerProguardFiles
+> Task :glass:exportReleaseConsumerProguardFiles
+> Task :app:buildKotlinToolingMetadata
+> Task :app:checkReleaseDuplicateClasses
+> Task :controlcenter:writeReleaseAarMetadata
+> Task :app:generateReleaseResValues FROM-CACHE
+> Task :glass:writeReleaseAarMetadata
+> Task :app:checkReleaseAarMetadata
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources FROM-CACHE
+> Task :app:mergeReleaseResources FROM-CACHE
+> Task :app:packageReleaseResources FROM-CACHE
+> Task :app:parseReleaseLocalResources FROM-CACHE
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease FROM-CACHE
+> Task :controlcenter:extractDeepLinksRelease FROM-CACHE
+> Task :controlcenter:processReleaseManifest FROM-CACHE
+> Task :glass:extractDeepLinksRelease FROM-CACHE
+> Task :glass:processReleaseManifest FROM-CACHE
+> Task :app:processReleaseMainManifest FROM-CACHE
+> Task :app:processReleaseManifest FROM-CACHE
+> Task :app:processReleaseManifestForPackage FROM-CACHE
+> Task :app:processReleaseResources FROM-CACHE
+> Task :app:javaPreCompileRelease FROM-CACHE
+> Task :controlcenter:bundleLibCompileToJarRelease
+> Task :controlcenter:prepareReleaseArtProfile
+> Task :app:compileReleaseKotlin FROM-CACHE
+> Task :app:compileReleaseJavaWithJavac NO-SOURCE
+> Task :glass:prepareReleaseArtProfile
+> Task :app:mergeReleaseArtProfile
+> Task :controlcenter:bundleLibRuntimeToJarRelease
+> Task :app:extractProguardFiles
+> Task :glass:bundleLibRuntimeToJarRelease
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:expandReleaseArtProfileWildcards FROM-CACHE
+> Task :app:processReleaseJavaRes
+> Task :controlcenter:processReleaseJavaRes
+> Task :glass:processReleaseJavaRes
+> Task :app:mergeReleaseStartupProfile
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :controlcenter:mergeReleaseShaders
+> Task :controlcenter:compileReleaseShaders NO-SOURCE
+> Task :controlcenter:generateReleaseAssets UP-TO-DATE
+> Task :controlcenter:packageReleaseAssets
+> Task :glass:mergeReleaseShaders
+> Task :glass:compileReleaseShaders NO-SOURCE
+> Task :glass:generateReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseJavaResource
+> Task :glass:packageReleaseAssets
+> Task :app:minifyReleaseWithR8 FROM-CACHE
+> Task :app:compileReleaseArtProfile FROM-CACHE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets FROM-CACHE
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:processApplicationManifestReleaseForBundle
+> Task :app:bundleReleaseResources FROM-CACHE
+> Task :app:shrinkReleaseRes FROM-CACHE
+> Task :app:optimizeReleaseResources FROM-CACHE
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :ccapp:preReleaseBuild UP-TO-DATE
+> Task :ccapp:mergeReleaseJniLibFolders
+> Task :ccapp:mergeReleaseNativeLibs NO-SOURCE
+> Task :ccapp:stripReleaseDebugSymbols NO-SOURCE
+> Task :ccapp:extractReleaseNativeSymbolTables NO-SOURCE
+> Task :ccapp:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :ccapp:buildKotlinToolingMetadata
+> Task :ccapp:checkReleaseAarMetadata
+> Task :ccapp:checkReleaseDuplicateClasses
+> Task :ccapp:generateReleaseResValues FROM-CACHE
+> Task :ccapp:mapReleaseSourceSetPaths
+> Task :ccapp:generateReleaseResources FROM-CACHE
+> Task :ccapp:mergeReleaseResources FROM-CACHE
+> Task :ccapp:packageReleaseResources FROM-CACHE
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+> Task :ccapp:parseReleaseLocalResources FROM-CACHE
+> Task :ccapp:createReleaseCompatibleScreenManifests
+> Task :ccapp:extractDeepLinksRelease FROM-CACHE
+> Task :ccapp:processReleaseMainManifest FROM-CACHE
+> Task :ccapp:processReleaseManifest FROM-CACHE
+> Task :ccapp:processReleaseManifestForPackage FROM-CACHE
+> Task :ccapp:processReleaseResources FROM-CACHE
+> Task :ccapp:compileReleaseKotlin FROM-CACHE
+> Task :ccapp:javaPreCompileRelease FROM-CACHE
+> Task :ccapp:compileReleaseJavaWithJavac NO-SOURCE
+> Task :ccapp:mergeReleaseArtProfile
+> Task :ccapp:extractProguardFiles
+> Task :ccapp:expandReleaseArtProfileWildcards FROM-CACHE
+> Task :ccapp:mergeReleaseGeneratedProguardFiles
+> Task :ccapp:processReleaseJavaRes
+> Task :ccapp:mergeReleaseStartupProfile
+> Task :ccapp:mergeReleaseShaders
+> Task :ccapp:compileReleaseShaders NO-SOURCE
+> Task :ccapp:generateReleaseAssets UP-TO-DATE
+> Task :ccapp:mergeReleaseAssets
+> Task :ccapp:compressReleaseAssets FROM-CACHE
+> Task :ccapp:extractReleaseVersionControlInfo
+> Task :ccapp:processApplicationManifestReleaseForBundle
+> Task :ccapp:bundleReleaseResources FROM-CACHE
+> Task :ccapp:collectReleaseDependencies
+> Task :ccapp:mergeReleaseJavaResource
+> Task :ccapp:sdkReleaseDependencyData
+> Task :ccapp:minifyReleaseWithR8 FROM-CACHE
+> Task :ccapp:compileReleaseArtProfile FROM-CACHE
+> Task :ccapp:shrinkReleaseRes FROM-CACHE
+> Task :ccapp:optimizeReleaseResources FROM-CACHE
+> Task :ccapp:validateSigningRelease
+> Task :ccapp:writeReleaseAppMetadata
+> Task :ccapp:writeReleaseSigningConfigVersions
+> Task :controlcenter:stripReleaseDebugSymbols NO-SOURCE
+> Task :controlcenter:copyReleaseJniLibsProjectAndLocalJars
+> Task :controlcenter:extractDeepLinksForAarRelease FROM-CACHE
+> Task :controlcenter:extractReleaseAnnotations FROM-CACHE
+> Task :ccapp:packageRelease
+> Task :ccapp:createReleaseApkListingFileRedirect
+> Task :ccapp:assembleRelease
+> Task :controlcenter:mergeReleaseConsumerProguardFiles
+> Task :controlcenter:mergeReleaseJavaResource
+> Task :controlcenter:mapReleaseSourceSetPaths
+> Task :controlcenter:syncReleaseLibJars FROM-CACHE
+> Task :controlcenter:bundleReleaseAar
+> Task :controlcenter:mergeReleaseResources FROM-CACHE
+> Task :glass:compileReleaseLibraryResources FROM-CACHE
+> Task :controlcenter:verifyReleaseResources FROM-CACHE
+> Task :controlcenter:assembleRelease
+> Task :glass:stripReleaseDebugSymbols NO-SOURCE
+> Task :glass:copyReleaseJniLibsProjectAndLocalJars
+> Task :glass:extractDeepLinksForAarRelease FROM-CACHE
+> Task :glass:extractReleaseAnnotations FROM-CACHE
+> Task :glass:mergeReleaseConsumerProguardFiles
+> Task :glass:mergeReleaseJavaResource
+> Task :glass:mapReleaseSourceSetPaths
+> Task :glass:syncReleaseLibJars FROM-CACHE
+> Task :glass:bundleReleaseAar
+> Task :glass:mergeReleaseResources FROM-CACHE
+> Task :glass:verifyReleaseResources FROM-CACHE
+> Task :glass:assembleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797132575989.json
+
+BUILD SUCCESSFUL in 19s
+271 actionable tasks: 140 executed, 131 from cache
