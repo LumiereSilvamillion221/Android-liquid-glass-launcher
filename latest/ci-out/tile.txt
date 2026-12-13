@@ -1,1 +1,1 @@
-    mResumedActivity: ActivityRecord{e34dd66 u0 com.liquidos.launcher/.LauncherActivity t6}
+    mResumedActivity: ActivityRecord{d56f8a1 u0 com.liquidos.launcher/.LauncherActivity t6}

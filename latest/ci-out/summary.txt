@@ -4,30 +4,30 @@ Performing Streamed Install
 Success
 HOME resolves to: com.liquidos.launcher/.LauncherActivity
 Screen: 1080x2280
-focus after HOME:   mCurrentFocus=Window{a3c283c u0 com.liquidos.launcher/com.liquidos.launcher.LauncherActivity}
+focus after HOME:   mCurrentFocus=Window{b46b785 u0 com.liquidos.launcher/com.liquidos.launcher.LauncherActivity}
 rotation tile: accelerometer_rotation 0 -> 1
 DND tile: zen_mode 0 -> 1
-wifi tile opened:     mResumedActivity: ActivityRecord{806a226 u0 com.android.settings/.panel.SettingsPanelActivity t10}
-airplane tile opened:     mResumedActivity: ActivityRecord{af7e00d u0 com.android.settings/.Settings$NetworkDashboardActivity t9}
-brightness before=102 after-slider-drag=221
+wifi tile opened:     mResumedActivity: ActivityRecord{439d0f0 u0 com.android.settings/.panel.SettingsPanelActivity t10}
+airplane tile opened:     mResumedActivity: ActivityRecord{464efe u0 com.android.settings/.Settings$NetworkDashboardActivity t9}
+brightness before=102 after-slider-drag=212
 Performing Streamed Install
 Success
-release focus:   mCurrentFocus=Window{39a93fb u0 com.liquidos.launcher/com.liquidos.launcher.LauncherActivity}
+release focus:   mCurrentFocus=Window{3b4f679 u0 com.liquidos.launcher/com.liquidos.launcher.LauncherActivity}
 release crash lines: 0
 --- crash buffer lines: 0
 --- resumed:
-    mResumedActivity: ActivityRecord{e34dd66 u0 com.liquidos.launcher/.LauncherActivity t6}
+    mResumedActivity: ActivityRecord{d56f8a1 u0 com.liquidos.launcher/.LauncherActivity t6}
 --- meminfo:
-  Native Heap    55907    55604        0        4    57088    55461     1626
-        TOTAL    71265    63980      420       20    61699    57767     3931
-           Java Heap:     4844
-         Native Heap:    55604
+  Native Heap    60703    60608        0        3    63316    61362     1953
+        TOTAL    73616    66532      392       18    67947    63678     4268
+           Java Heap:     4256
+         Native Heap:    60608
             Graphics:        0
-               TOTAL:    71265       TOTAL SWAP PSS:       20
+               TOTAL:    73616       TOTAL SWAP PSS:       18
 --- gfxinfo:
 Total frames rendered: 44
 Janky frames: 44 (100.00%)
 50th percentile: 400ms
-90th percentile: 700ms
-95th percentile: 900ms
-99th percentile: 1100ms
+90th percentile: 650ms
+95th percentile: 1100ms
+99th percentile: 1350ms
