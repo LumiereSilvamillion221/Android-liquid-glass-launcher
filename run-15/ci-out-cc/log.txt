@@ -1,0 +1,80 @@
+12-13 03:32:26.947  3451  3451 E ActivityThread: 	at com.liquidos.controlcenter.ControlCenterOverlay.onWillShow(ControlCenterOverlay.kt:32)
+12-13 03:32:26.947  3451  3451 E ActivityThread: 	at com.liquidos.core.PullOverlay.setProgress(PullOverlay.kt:35)
+12-13 03:32:26.947  3451  3451 E ActivityThread: 	at com.liquidos.core.PullOverlay._init_$lambda$1(PullOverlay.kt:21)
+12-13 03:32:26.947  3451  3451 E ActivityThread: 	at com.liquidos.core.PullOverlay.$r8$lambda$QTQcCLk34AubrYN8fvSvVEzUXZo(Unknown Source:0)
+12-13 03:32:26.947  3451  3451 E ActivityThread: 	at com.liquidos.core.PullOverlay$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+12-13 03:32:26.947  3451  3451 E ActivityThread: 	at com.liquidos.core.Spring.snap(Spring.kt:26)
+12-13 03:32:26.947  3451  3451 E ActivityThread: 	at com.liquidos.core.PullOverlay.dragTo(PullOverlay.kt:43)
+12-13 03:32:26.947  3451  3451 E ActivityThread: 	at com.liquidos.controlcenter.ControlCenterActivity.buildContent$lambda$0(ControlCenterActivity.kt:23)
+12-13 03:32:26.947  3451  3451 E ActivityThread: 	at com.liquidos.controlcenter.ControlCenterActivity.$r8$lambda$QrfzSAimUvp1uhUePjBr2H8vF-8(Unknown Source:0)
+12-13 03:32:26.947  3451  3451 E ActivityThread: 	at com.liquidos.controlcenter.ControlCenterActivity$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+12-13 03:32:28.493  1893  2002 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.liquidos.controlcenter/.ControlCenterActivity (has extras)} from uid 2000
+12-13 03:32:28.616  1893  1929 I ActivityTaskManager: Displayed com.liquidos.controlcenter/.ControlCenterActivity: +122ms
+12-13 03:32:35.401  3611  3611 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 03:32:35.403  3611  3611 I AndroidRuntime: Using default boot image
+12-13 03:32:35.403  3611  3611 I AndroidRuntime: Leaving lock profiling enabled
+12-13 03:32:35.441  3611  3611 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-13 03:32:35.444  3611  3611 D AndroidRuntime: Shutting down VM
+12-13 03:32:36.852  1893  2793 W ActivityTaskManager: Duplicate finish request for ActivityRecord{b0289c5 u0 com.liquidos.controlcenter/.ControlCenterActivity t10 f}
+12-13 03:32:36.900  3451  3451 E ActivityThread: Activity com.liquidos.controlcenter.ControlCenterActivity has leaked IntentReceiver com.liquidos.system.SystemWatcher$receiver$1@31b1993 that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-13 03:32:36.900  3451  3451 E ActivityThread: android.app.IntentReceiverLeaked: Activity com.liquidos.controlcenter.ControlCenterActivity has leaked IntentReceiver com.liquidos.system.SystemWatcher$receiver$1@31b1993 that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-13 03:32:36.900  3451  3451 E ActivityThread: 	at com.liquidos.system.SystemWatcher.start(Sys.kt:174)
+12-13 03:32:36.900  3451  3451 E ActivityThread: 	at com.liquidos.controlcenter.ControlCenterView.onVisible(ControlCenterView.kt:67)
+12-13 03:32:36.900  3451  3451 E ActivityThread: 	at com.liquidos.controlcenter.ControlCenterOverlay.onWillShow(ControlCenterOverlay.kt:32)
+12-13 03:32:36.900  3451  3451 E ActivityThread: 	at com.liquidos.core.PullOverlay.setProgress(PullOverlay.kt:35)
+12-13 03:32:36.900  3451  3451 E ActivityThread: 	at com.liquidos.core.PullOverlay._init_$lambda$1(PullOverlay.kt:21)
+12-13 03:32:36.900  3451  3451 E ActivityThread: 	at com.liquidos.core.PullOverlay.$r8$lambda$QTQcCLk34AubrYN8fvSvVEzUXZo(Unknown Source:0)
+12-13 03:32:36.900  3451  3451 E ActivityThread: 	at com.liquidos.core.PullOverlay$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+12-13 03:32:36.900  3451  3451 E ActivityThread: 	at com.liquidos.core.Spring.snap(Spring.kt:26)
+12-13 03:32:36.900  3451  3451 E ActivityThread: 	at com.liquidos.core.PullOverlay.dragTo(PullOverlay.kt:43)
+12-13 03:32:36.900  3451  3451 E ActivityThread: 	at com.liquidos.controlcenter.ControlCenterActivity.buildContent$lambda$0(ControlCenterActivity.kt:23)
+12-13 03:32:36.900  3451  3451 E ActivityThread: 	at com.liquidos.controlcenter.ControlCenterActivity.$r8$lambda$QrfzSAimUvp1uhUePjBr2H8vF-8(Unknown Source:0)
+12-13 03:32:36.900  3451  3451 E ActivityThread: 	at com.liquidos.controlcenter.ControlCenterActivity$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+12-13 03:32:38.468  1893  2364 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.liquidos.controlcenter/.ControlCenterActivity} from uid 2000
+12-13 03:32:38.584  1893  1929 I ActivityTaskManager: Displayed com.liquidos.controlcenter/.ControlCenterActivity: +116ms
+12-13 03:32:42.621  1893  3631 I PackageManager.DexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/com.liquidos.controlcenter-aN6Kd8-_5Kzu0lhmaUHQnw==/base.apk pkg=com.liquidos.controlcenter isa=x86_64 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/com.liquidos.controlcenter-aN6Kd8-_5Kzu0lhmaUHQnw==/oat classLoaderContext=PCL[]
+12-13 03:32:42.621  1786  1786 V installd: DexInv: --- BEGIN '/data/app/com.liquidos.controlcenter-aN6Kd8-_5Kzu0lhmaUHQnw==/base.apk' ---
+12-13 03:32:42.637  3633  3633 I dex2oat : /apex/com.android.runtime/bin/dex2oat --input-vdex-fd=-1 --output-vdex-fd=10 --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/com.liquidos.controlcenter-aN6Kd8-_5Kzu0lhmaUHQnw== --class-loader-context=PCL[] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-13 03:32:42.728  1786  1786 V installd: DexInv: --- END '/data/app/com.liquidos.controlcenter-aN6Kd8-_5Kzu0lhmaUHQnw==/base.apk' (success) ---
+12-13 03:32:42.778  1893  3631 I BackgroundDexOptService: Pinning optimized code {com.liquidos.controlcenter}
+12-13 03:32:51.404  3647  3647 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 03:32:51.406  3647  3647 I AndroidRuntime: Using default boot image
+12-13 03:32:51.406  3647  3647 I AndroidRuntime: Leaving lock profiling enabled
+12-13 03:32:51.446  3647  3647 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-13 03:32:53.186  3647  3647 D AndroidRuntime: Shutting down VM
+12-13 03:32:54.993  3665  3665 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 03:32:54.995  3665  3665 I AndroidRuntime: Using default boot image
+12-13 03:32:54.995  3665  3665 I AndroidRuntime: Leaving lock profiling enabled
+12-13 03:32:55.041  3665  3665 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-13 03:32:55.238  3665  3665 D AndroidRuntime: Shutting down VM
+12-13 03:33:03.337  3681  3681 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 03:33:03.339  3681  3681 I AndroidRuntime: Using default boot image
+12-13 03:33:03.339  3681  3681 I AndroidRuntime: Leaving lock profiling enabled
+12-13 03:33:03.377  3681  3681 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-13 03:33:03.383  3681  3681 D AndroidRuntime: Shutting down VM
+12-13 03:33:03.384  3681  3692 I AndroidRuntime: NOTE: attach of thread 'Binder:3681_2' failed
+12-13 03:33:06.595  3694  3694 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 03:33:06.597  3694  3694 I AndroidRuntime: Using default boot image
+12-13 03:33:06.597  3694  3694 I AndroidRuntime: Leaving lock profiling enabled
+12-13 03:33:06.643  3694  3694 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-13 03:33:07.867  3694  3694 D AndroidRuntime: Shutting down VM
+12-13 03:33:14.735  3711  3711 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 03:33:14.737  3711  3711 I AndroidRuntime: Using default boot image
+12-13 03:33:14.737  3711  3711 I AndroidRuntime: Leaving lock profiling enabled
+12-13 03:33:14.950  3711  3711 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-13 03:33:15.638  3711  3711 D AndroidRuntime: Shutting down VM
+12-13 03:33:17.019  1893  2793 W ActivityTaskManager: Duplicate finish request for ActivityRecord{436ad5d u0 com.liquidos.controlcenter/.ControlCenterActivity t11 f}
+12-13 03:33:17.186  1893  1917 W ActivityTaskManager: Duplicate finish request for ActivityRecord{436ad5d u0 com.liquidos.controlcenter/.ControlCenterActivity t11 f}
+12-13 03:33:17.211  3451  3451 E ActivityThread: Activity com.liquidos.controlcenter.ControlCenterActivity has leaked IntentReceiver com.liquidos.system.SystemWatcher$receiver$1@6cdf478 that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-13 03:33:17.211  3451  3451 E ActivityThread: android.app.IntentReceiverLeaked: Activity com.liquidos.controlcenter.ControlCenterActivity has leaked IntentReceiver com.liquidos.system.SystemWatcher$receiver$1@6cdf478 that was originally registered here. Are you missing a call to unregisterReceiver()?
+12-13 03:33:17.211  3451  3451 E ActivityThread: 	at com.liquidos.system.SystemWatcher.start(Sys.kt:174)
+12-13 03:33:17.211  3451  3451 E ActivityThread: 	at com.liquidos.controlcenter.ControlCenterView.onVisible(ControlCenterView.kt:67)
+12-13 03:33:17.211  3451  3451 E ActivityThread: 	at com.liquidos.controlcenter.ControlCenterOverlay.onWillShow(ControlCenterOverlay.kt:32)
+12-13 03:33:17.211  3451  3451 E ActivityThread: 	at com.liquidos.core.PullOverlay.setProgress(PullOverlay.kt:35)
+12-13 03:33:17.211  3451  3451 E ActivityThread: 	at com.liquidos.core.PullOverlay._init_$lambda$1(PullOverlay.kt:21)
+12-13 03:33:17.211  3451  3451 E ActivityThread: 	at com.liquidos.core.PullOverlay.$r8$lambda$QTQcCLk34AubrYN8fvSvVEzUXZo(Unknown Source:0)
+12-13 03:33:17.211  3451  3451 E ActivityThread: 	at com.liquidos.core.PullOverlay$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+12-13 03:33:17.211  3451  3451 E ActivityThread: 	at com.liquidos.core.Spring.step(Spring.kt:57)
+12-13 03:33:17.211  3451  3451 E ActivityThread: 	at com.liquidos.core.Spring.cb$lambda$0(Spring.kt:23)
+12-13 03:33:17.211  3451  3451 E ActivityThread: 	at com.liquidos.core.Spring.$r8$lambda$CZ32Afjr6lkxjLxL29ZfmWYTUHM(Unknown Source:0)
+12-13 03:33:17.211  3451  3451 E ActivityThread: 	at com.liquidos.core.Spring$$ExternalSyntheticLambda0.doFrame(D8$$SyntheticClass:0)
