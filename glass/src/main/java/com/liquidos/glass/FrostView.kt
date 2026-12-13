@@ -24,7 +24,7 @@ class FrostView(ctx: Context, private val tintStrength: Float = 1f, private val 
         val t = Themes.current
         val w = width.toFloat(); val h = height.toFloat()
         val ll = Backdrop.liveLight; val lh = Backdrop.liveBlur
-        if (useBlur && ll != null && lh != null) {
+        if (useBlur && !com.liquidos.core.Prefs.glassLite && ll != null && lh != null) {
             dst.set(0f, 0f, w, h)
             paint.alpha = 255; c.drawBitmap(ll, null, dst, paint)
             paint.alpha = (blend.coerceIn(0f, 1f) * 255).toInt(); c.drawBitmap(lh, null, dst, paint); paint.alpha = 255

@@ -14,6 +14,7 @@ object LiveBackdrop {
     private var seq = 0
 
     fun capture(act: Activity) {
+        if (com.liquidos.core.Prefs.glassLite) return
         val dv = act.window.decorView
         val w = dv.width; val h = dv.height
         if (w <= 0 || h <= 0) return

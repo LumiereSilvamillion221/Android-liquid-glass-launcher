@@ -66,6 +66,8 @@ class CcMainActivity : GlassActivity() {
         c = card("Look")
         slider(c, "Glass transparency", Glyph.DISPLAY, { Prefs.glassTransparency }, { Prefs.glassTransparency = it }, true)
         slider(c, "Blur intensity", Glyph.SUN, { Prefs.blurIntensity }, { Prefs.blurIntensity = it }, false)
+        val lt = Segmented(this, listOf("Full glass", "Lite (faster)")); lt.selected = if (Prefs.glassLite) 1 else 0; lt.onSelect = { i -> lt.selected = i; Prefs.glassLite = i == 1; Backdrop.moved() }
+        val lb = LinearLayout(this); lb.orientation = LinearLayout.VERTICAL; lb.setPadding(18.dpi, 10.dpi, 18.dpi, 10.dpi); lb.addView(text("Glass quality", 16f, t.text)); lb.addView(lt, LinearLayout.LayoutParams(-1, 38.dpi).apply { topMargin = 8.dpi }); c.addView(lb)
         val seg = Segmented(this, listOf("Auto", "Dark", "Light")); seg.selected = Prefs.theme; seg.onSelect = { i -> seg.selected = i; Prefs.theme = i }
         val b = LinearLayout(this); b.orientation = LinearLayout.VERTICAL; b.setPadding(18.dpi, 10.dpi, 18.dpi, 10.dpi); b.addView(text("Theme", 16f, t.text)); b.addView(seg, LinearLayout.LayoutParams(-1, 38.dpi).apply { topMargin = 8.dpi }); c.addView(b)
         val dw = Prefs.wallpaperSource == 2

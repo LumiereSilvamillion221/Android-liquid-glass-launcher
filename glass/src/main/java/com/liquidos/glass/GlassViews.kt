@@ -135,6 +135,7 @@ class GlassPainter(private val v: View) {
         prismP.shader = LinearGradient(x0, y0, x1, y1, intArrayOf(0x6638D4FF, 0x00000000, 0x66FF5CC8), floatArrayOf(0f, 0.5f, 1f), Shader.TileMode.CLAMP)
     }
 
+    private val glowLite = listOf(8f to 60, 2.4f to 120)
     private val glowSteps = listOf(15f to 16, 12f to 24, 9f to 36, 6f to 56, 2.4f to 100)
 
     // ------------------------------------------------------------------ draw
@@ -147,12 +148,13 @@ class GlassPainter(private val v: View) {
         drawBackdrop(c, t)
         val tr = if (transparencyOverride >= 0) transparencyOverride else t.transparency
         overlayBitmap(t, tr)?.let { c.drawBitmap(it, 0f, 0f, bmpPaint) }
+        val lite = Prefs.glassLite
         if (accentFill != 0 && accentReveal > 0.001f) drawAccent(c)
         if (pressGlow > 0.01f) { glowP.color = Color.WHITE.withAlpha(0.22f * pressGlow); c.drawRoundRect(rect, radius, radius, glowP) }
         updateRims(t)
-        for ((wd, al) in glowSteps) { innerP.strokeWidth = wd.dp; innerP.alpha = al; val r2 = innerP.strokeWidth / 2f; c.drawRoundRect(r2, r2, w - r2, h - r2, radius - r2, radius - r2, innerP) }
+        for ((wd, al) in (if (lite) glowLite else glowSteps)) { innerP.strokeWidth = wd.dp; innerP.alpha = al; val r2 = innerP.strokeWidth / 2f; c.drawRoundRect(r2, r2, w - r2, h - r2, radius - r2, radius - r2, innerP) }
         val r3 = 1.6f.dp
-        c.drawRoundRect(r3, r3, w - r3, h - r3, radius - r3, radius - r3, prismP)
+        if (!lite) c.drawRoundRect(r3, r3, w - r3, h - r3, radius - r3, radius - r3, prismP)
         val r1 = rimP.strokeWidth / 2f + 0.3f.dp
         c.drawRoundRect(r1, r1, w - r1, h - r1, radius - r1, radius - r1, rimP)
     }
@@ -172,14 +174,14 @@ class GlassPainter(private val v: View) {
         } else { base.shader = null; base.colorFilter = null; base.color = if (t.dark) 0xFF26335C.toInt() else 0xFFDCE4F5.toInt(); c.drawRoundRect(rect, radius, radius, base) }
         var lensSh: BitmapShader? = wallRingSh; var lensM = m
         val lm = Backdrop.liveMix; val lb = Backdrop.liveBlur
-        if (lm > 0.01f && lb != null && Backdrop.viewW > 0) {
+        if (lm > 0.01f && lb != null && Backdrop.viewW > 0 && !Prefs.glassLite) {
             if (lb !== liveBmp) { liveBmp = lb; liveSh = BitmapShader(lb, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP); liveRingSh = BitmapShader(lb, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP) }
             m2.setScale(Backdrop.viewW / lb.width.toFloat(), Backdrop.viewH / lb.height.toFloat()); m2.postTranslate(-loc[0].toFloat(), -loc[1].toFloat())
             liveSh!!.setLocalMatrix(m2); livePaint.shader = liveSh; livePaint.colorFilter = lift; livePaint.alpha = (lm.coerceIn(0f, 1f) * 255).toInt()
             c.drawRoundRect(rect, radius, radius, livePaint)
             if (lm > 0.5f) { lensSh = liveRingSh; lensM = m2 }
         }
-        if (refraction && lensSh != null) drawLens(c, lensSh, lensM, if (lensSh === liveRingSh) ringL else ringW)
+        if (refraction && !Prefs.glassLite && lensSh != null) drawLens(c, lensSh, lensM, if (lensSh === liveRingSh) ringL else ringW)
     }
 
     /** Three concentric rings, each magnifying the backdrop a bit more toward the rim: content bends along the edge like thick glass. */

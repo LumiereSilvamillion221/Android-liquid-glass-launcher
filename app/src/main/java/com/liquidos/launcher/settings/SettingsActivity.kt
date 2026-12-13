@@ -116,6 +116,7 @@ class SettingsActivity : GlassActivity() {
         var c = section("Appearance")
         slider(c, "Glass transparency", Glyph.DISPLAY, { Prefs.glassTransparency }, { Prefs.glassTransparency = it }, true) { "$it%" }
         slider(c, "Blur intensity", Glyph.SUN, { Prefs.blurIntensity }, { Prefs.blurIntensity = it }, false) { "$it%" }
+        toggle(c, "Lite glass", "Fewer effects (no lens, live blur, prism) – faster on older phones", { Prefs.glassLite }, { Prefs.glassLite = it; Backdrop.moved() })
         chips(c, "Theme", listOf("Auto", "Dark", "Light"), { Prefs.theme }, { Prefs.theme = it })
         run {
             val box = LinearLayout(this); box.orientation = LinearLayout.VERTICAL; box.setPadding(18.dpi, 10.dpi, 18.dpi, 12.dpi)

@@ -9,8 +9,12 @@ object Prefs {
     private lateinit var sp: SharedPreferences
     private val observers = CopyOnWriteArrayList<(String) -> Unit>()
 
+    private var lowRam = false
     fun init(ctx: Context) {
-        if (!::sp.isInitialized) sp = ctx.applicationContext.getSharedPreferences("liquid_prefs", Context.MODE_PRIVATE)
+        if (!::sp.isInitialized) {
+            sp = ctx.applicationContext.getSharedPreferences("liquid_prefs", Context.MODE_PRIVATE)
+            lowRam = try { (ctx.getSystemService(Context.ACTIVITY_SERVICE) as android.app.ActivityManager).isLowRamDevice } catch (_: Throwable) { false }
+        }
     }
     fun observe(cb: (String) -> Unit) { observers.add(cb) }
     fun unobserve(cb: (String) -> Unit) { observers.remove(cb) }
@@ -29,6 +33,8 @@ object Prefs {
     /** 0 = frosted/opaque ... 100 = almost clear */
     var glassTransparency: Int get() = getI("glass_transparency", 45); set(v) = setI("glass_transparency", v.coerceIn(0, 100))
     /** 0..100, maps to blur radius of the cached backdrop */
+    /** Fewer effects (no lens, live blur, prism) for older phones. Defaults ON for Android's low-RAM devices. */
+    var glassLite: Boolean get() = getB("glass_lite", lowRam); set(v) = setB("glass_lite", v)
     var blurIntensity: Int get() = getI("blur_intensity", 60); set(v) = setI("blur_intensity", v.coerceIn(0, 100))
     var accent: Int get() = getI("accent", 0xFF0A84FF.toInt()); set(v) = setI("accent", v)
     /** 0 = auto (follow system), 1 = dark, 2 = light */

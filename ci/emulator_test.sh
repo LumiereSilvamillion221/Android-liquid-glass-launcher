@@ -56,7 +56,7 @@ adb shell input keyevent KEYCODE_BACK; sleep 4
 adb shell am start -n $PKG/.settings.SettingsActivity; snap 11_settings 6
 adb shell input swipe $(x 50) $(y 80) $(x 50) $(y 15) 500; snap 12_settings_scrolled 4
 adb shell input keyevent KEYCODE_BACK; sleep 3
-adb shell am start -n $PKG/.controlcenter.ControlCenterActivity; snap 13_cc_standalone 7
+adb shell am start -n $PKG/com.liquidos.controlcenter.ControlCenterActivity; snap 13_cc_standalone 7
 adb shell input keyevent KEYCODE_BACK; sleep 4
 # notification listener path: grant access via shell, post notifications, open the panel
 adb shell cmd notification allow_listener $PKG/com.liquidos.launcher.notifications.LiquidNotificationService > "$OUT/listener.txt" 2>&1
@@ -67,14 +67,14 @@ adb shell input keyevent KEYCODE_HOME; sleep 5; snap 15_home_with_notif_pill 4
 swipe 15 8 15 60 350; snap 16_notifications_with_cards 7
 adb shell input keyevent KEYCODE_BACK; sleep 5
 # Quick Settings tile: click it from the shell (if supported on API 29)
-adb shell cmd statusbar click-tile $PKG/.controlcenter.LiquidTileService > "$OUT/tile.txt" 2>&1; snap 17_after_tile_click 6
+adb shell cmd statusbar click-tile $PKG/com.liquidos.controlcenter.LiquidTileService > "$OUT/tile.txt" 2>&1; snap 17_after_tile_click 6
 adb shell dumpsys activity activities | grep -E "mResumedActivity" | head -1 >> "$OUT/tile.txt"
 adb shell input keyevent KEYCODE_BACK; sleep 4
 # Control Center claims: direct toggles change real settings; restricted tiles open Android's own panels
 adb shell cmd notification allow_dnd $PKG > "$OUT/dnd_grant.txt" 2>&1
 # open the Control Center via its standalone activity (deterministic; the gesture path is covered by step 03)
 adb shell input keyevent KEYCODE_HOME; sleep 5
-adb shell am start -n $PKG/.controlcenter.ControlCenterActivity; sleep 10
+adb shell am start -n $PKG/com.liquidos.controlcenter.ControlCenterActivity --ef hold 1.0; sleep 8
 R0=$(adb shell settings get system accelerometer_rotation)
 adb shell input tap $(x 62) $(y 12); sleep 3
 R1=$(adb shell settings get system accelerometer_rotation)
