@@ -8,9 +8,9 @@ Daemon will be stopped at the end of the build
 > Task :controlcenter:preDebugBuild UP-TO-DATE
 > Task :glass:preBuild UP-TO-DATE
 > Task :glass:preDebugBuild UP-TO-DATE
-> Task :glass:writeDebugAarMetadata
-> Task :controlcenter:writeDebugAarMetadata
 > Task :app:generateDebugResValues FROM-CACHE
+> Task :controlcenter:writeDebugAarMetadata
+> Task :glass:writeDebugAarMetadata
 > Task :controlcenter:generateDebugResValues FROM-CACHE
 > Task :app:checkDebugAarMetadata
 > Task :controlcenter:generateDebugResources FROM-CACHE
@@ -59,11 +59,11 @@ Daemon will be stopped at the end of the build
 > Task :app:compressDebugAssets FROM-CACHE
 > Task :app:desugarDebugFileDependencies FROM-CACHE
 > Task :app:mergeDebugStartupProfile
-> Task :app:checkDebugDuplicateClasses
 > Task :app:mergeDebugJniLibFolders
-> Task :app:mergeExtDexDebug FROM-CACHE
 > Task :controlcenter:mergeDebugJniLibFolders
+> Task :app:checkDebugDuplicateClasses
 > Task :controlcenter:mergeDebugNativeLibs NO-SOURCE
+> Task :app:mergeExtDexDebug FROM-CACHE
 > Task :controlcenter:copyDebugJniLibsProjectOnly
 > Task :glass:mergeDebugJniLibFolders
 > Task :glass:mergeDebugNativeLibs NO-SOURCE
@@ -77,8 +77,8 @@ Daemon will be stopped at the end of the build
 > Task :ccapp:preDebugBuild UP-TO-DATE
 > Task :ccapp:mergeDebugNativeDebugMetadata NO-SOURCE
 > Task :ccapp:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :ccapp:checkDebugAarMetadata
 > Task :ccapp:generateDebugResValues FROM-CACHE
+> Task :ccapp:checkDebugAarMetadata
 > Task :ccapp:mapDebugSourceSetPaths
 > Task :ccapp:generateDebugResources FROM-CACHE
 > Task :ccapp:mergeDebugResources FROM-CACHE
@@ -97,8 +97,8 @@ Daemon will be stopped at the end of the build
 > Task :ccapp:mergeDebugAssets
 > Task :ccapp:compressDebugAssets FROM-CACHE
 > Task :ccapp:desugarDebugFileDependencies FROM-CACHE
-> Task :ccapp:mergeDebugStartupProfile
 > Task :ccapp:checkDebugDuplicateClasses
+> Task :ccapp:mergeDebugStartupProfile
 > Task :ccapp:mergeExtDexDebug FROM-CACHE
 > Task :ccapp:mergeDebugJniLibFolders
 > Task :ccapp:mergeDebugNativeLibs NO-SOURCE
@@ -110,8 +110,8 @@ Daemon will be stopped at the end of the build
 > Task :controlcenter:copyDebugJniLibsProjectAndLocalJars
 > Task :controlcenter:extractDeepLinksForAarDebug FROM-CACHE
 > Task :controlcenter:prepareDebugArtProfile
-> Task :controlcenter:prepareLintJarForPublish
 > Task :glass:stripDebugDebugSymbols NO-SOURCE
+> Task :controlcenter:prepareLintJarForPublish
 > Task :glass:copyDebugJniLibsProjectAndLocalJars
 > Task :glass:extractDeepLinksForAarDebug FROM-CACHE
 > Task :glass:prepareDebugArtProfile
@@ -125,8 +125,8 @@ Daemon will be stopped at the end of the build
 > Task :controlcenter:copyReleaseJniLibsProjectOnly
 > Task :glass:mergeReleaseJniLibFolders
 > Task :glass:mergeReleaseNativeLibs NO-SOURCE
-> Task :controlcenter:generateReleaseResValues FROM-CACHE
 > Task :glass:copyReleaseJniLibsProjectOnly
+> Task :controlcenter:generateReleaseResValues FROM-CACHE
 > Task :app:mergeReleaseNativeLibs NO-SOURCE
 > Task :app:stripReleaseDebugSymbols NO-SOURCE
 > Task :app:extractReleaseNativeSymbolTables NO-SOURCE
@@ -143,8 +143,8 @@ Daemon will be stopped at the end of the build
 > Task :glass:javaPreCompileRelease FROM-CACHE
 > Task :controlcenter:javaPreCompileRelease FROM-CACHE
 > Task :app:buildKotlinToolingMetadata
-> Task :controlcenter:writeReleaseAarMetadata
 > Task :app:checkReleaseDuplicateClasses
+> Task :controlcenter:writeReleaseAarMetadata
 > Task :glass:writeReleaseAarMetadata
 > Task :app:generateReleaseResValues FROM-CACHE
 > Task :app:checkReleaseAarMetadata
@@ -261,8 +261,8 @@ w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-l
 w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/glass/src/main/java/com/liquidos/core/Util.kt:11:79 'field scaledDensity: Float' is deprecated. Deprecated in Java.
 
 > Task :glass:compileDebugJavaWithJavac NO-SOURCE
-> Task :glass:bundleLibRuntimeToJarDebug
 > Task :glass:processDebugJavaRes
+> Task :glass:bundleLibRuntimeToJarDebug
 > Task :glass:bundleLibCompileToJarDebug
 > Task :glass:bundleLibRuntimeToDirDebug
 > Task :glass:extractDebugAnnotations
@@ -273,10 +273,10 @@ w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-l
 > Task :glass:bundleLibCompileToJarRelease
 > Task :glass:exportReleaseConsumerProguardFiles
 > Task :glass:mergeDebugJavaResource
-> Task :glass:bundleLibRuntimeToJarRelease
 > Task :glass:syncDebugLibJars
 > Task :glass:bundleDebugAar
 > Task :glass:assembleDebug
+> Task :glass:bundleLibRuntimeToJarRelease
 > Task :glass:processReleaseJavaRes
 > Task :glass:extractReleaseAnnotations
 > Task :glass:mergeReleaseConsumerProguardFiles
@@ -300,6 +300,21 @@ w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-l
 > Task :controlcenter:bundleLibRuntimeToJarDebug
 > Task :controlcenter:processDebugJavaRes
 > Task :controlcenter:bundleLibRuntimeToDirDebug
+> Task :app:mergeLibDexDebug
+> Task :ccapp:mergeLibDexDebug FROM-CACHE
+> Task :controlcenter:extractDebugAnnotations
+> Task :controlcenter:mergeDebugGeneratedProguardFiles
+> Task :controlcenter:mergeDebugConsumerProguardFiles
+> Task :controlcenter:mergeDebugJavaResource
+> Task :controlcenter:syncDebugLibJars FROM-CACHE
+> Task :controlcenter:bundleDebugAar
+> Task :controlcenter:assembleDebug
+> Task :ccapp:compileDebugKotlin
+> Task :ccapp:compileDebugJavaWithJavac NO-SOURCE
+> Task :ccapp:dexBuilderDebug
+> Task :ccapp:mergeDebugGlobalSynthetics FROM-CACHE
+> Task :ccapp:processDebugJavaRes
+> Task :ccapp:mergeProjectDexDebug
 
 > Task :controlcenter:compileReleaseKotlin
 w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/controlcenter/src/main/java/com/liquidos/controlcenter/ControlCenterActivity.kt:16:50 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
@@ -311,23 +326,8 @@ w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-l
 w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/controlcenter/src/main/java/com/liquidos/system/Sys.kt:38:100 'fun enable(): Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/controlcenter/src/main/java/com/liquidos/system/Sys.kt:38:116 'fun disable(): Boolean' is deprecated. Deprecated in Java.
 
-> Task :ccapp:compileDebugKotlin
-> Task :ccapp:compileDebugJavaWithJavac NO-SOURCE
-> Task :ccapp:dexBuilderDebug FROM-CACHE
-> Task :app:mergeLibDexDebug
-> Task :ccapp:mergeDebugGlobalSynthetics FROM-CACHE
-> Task :ccapp:processDebugJavaRes
-> Task :ccapp:mergeLibDexDebug FROM-CACHE
-> Task :ccapp:mergeProjectDexDebug FROM-CACHE
-> Task :controlcenter:extractDebugAnnotations
-> Task :controlcenter:mergeDebugGeneratedProguardFiles
-> Task :controlcenter:mergeDebugConsumerProguardFiles
-> Task :controlcenter:mergeDebugJavaResource
-> Task :controlcenter:compileReleaseJavaWithJavac NO-SOURCE
 > Task :ccapp:mergeDebugJavaResource
-> Task :controlcenter:syncDebugLibJars
-> Task :controlcenter:bundleDebugAar
-> Task :controlcenter:assembleDebug
+> Task :controlcenter:compileReleaseJavaWithJavac NO-SOURCE
 > Task :controlcenter:mergeReleaseGeneratedProguardFiles
 > Task :controlcenter:exportReleaseConsumerProguardFiles
 > Task :controlcenter:bundleLibCompileToJarRelease
@@ -339,7 +339,7 @@ w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-l
 > Task :controlcenter:extractReleaseAnnotations
 > Task :controlcenter:mergeReleaseConsumerProguardFiles
 > Task :controlcenter:mergeReleaseJavaResource
-> Task :controlcenter:syncReleaseLibJars
+> Task :controlcenter:syncReleaseLibJars FROM-CACHE
 > Task :controlcenter:bundleReleaseAar
 > Task :controlcenter:assembleRelease
 > Task :ccapp:compileReleaseKotlin
@@ -353,23 +353,23 @@ w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-l
 w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/LauncherActivity.kt:29:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
 
 > Task :app:compileDebugJavaWithJavac NO-SOURCE
-> Task :app:dexBuilderDebug FROM-CACHE
-> Task :app:mergeDebugGlobalSynthetics FROM-CACHE
-> Task :app:processDebugJavaRes
-> Task :app:mergeProjectDexDebug FROM-CACHE
-> Task :app:mergeDebugJavaResource
-> Task :app:packageDebug
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
 
 > Task :app:compileReleaseKotlin
 w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-launcher/app/src/main/java/com/liquidos/launcher/LauncherActivity.kt:29:18 This declaration overrides a deprecated member but is not marked as deprecated itself. Please add the '@Deprecated' annotation or suppress the diagnostic.
 
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics FROM-CACHE
+> Task :app:processDebugJavaRes
 > Task :app:compileReleaseJavaWithJavac NO-SOURCE
 > Task :app:expandReleaseArtProfileWildcards
 > Task :app:mergeReleaseGeneratedProguardFiles
 > Task :app:processReleaseJavaRes
+> Task :app:mergeDebugJavaResource
 > Task :app:mergeReleaseJavaResource
+> Task :app:mergeProjectDexDebug
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
 > Task :ccapp:minifyReleaseWithR8
 > Task :ccapp:compileReleaseArtProfile
 > Task :ccapp:shrinkReleaseRes
@@ -384,7 +384,7 @@ w: file:///home/runner/work/Android-liquid-glass-launcher/Android-liquid-glass-l
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797110399591.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797131936727.json
 
-BUILD SUCCESSFUL in 1m 4s
-271 actionable tasks: 165 executed, 106 from cache
+BUILD SUCCESSFUL in 1m 13s
+271 actionable tasks: 167 executed, 104 from cache
